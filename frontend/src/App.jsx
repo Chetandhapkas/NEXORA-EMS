@@ -1,27 +1,42 @@
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
-import React from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Login from "./components/Login";
+import Dashboard from "./components/Dashboard";
 
-import Dashboard from "./pages/Dashboard/Dashboard";
-import Login from "./pages/Login/Login";
+function AppContent() {
+    const navigate = useNavigate();
+
+    const handleLogin = () => {
+        navigate("/dashboard");
+    };
+
+    const handleLogout = () => {
+        navigate("/login");
+    };
+
+    return (
+        <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+
+            <Route
+                path="/login"
+                element={<Login onLogin={handleLogin} />}
+            />
+
+            <Route
+                path="/dashboard"
+                element={<Dashboard onLogout={handleLogout} />}
+            />
+        </Routes>
+    );
+}
 
 function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-
-        {/* Default Route */}
-        <Route path="/" element={<Navigate to="/login" replace />} />
-
-        {/* Login Page */}
-        <Route path="/login" element={<Login />} />
-
-        {/* Dashboard Page */}
-        <Route path="/dashboard" element={<Dashboard />} />
-
-      </Routes>
-    </BrowserRouter>
-  );
+    return (
+        <BrowserRouter>
+            <AppContent />
+        </BrowserRouter>
+    );
 }
 
 export default App;
