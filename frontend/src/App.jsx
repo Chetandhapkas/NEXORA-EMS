@@ -1,40 +1,53 @@
-import { BrowserRouter, Routes, Route, Navigate, useNavigate } from "react-router-dom";
 
-import Login from "./components/Login";
-import Dashboard from "./components/Dashboard";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-function AppContent() {
-    const navigate = useNavigate();
+import Login from "./pages/Login/Login";
+import Dashboard from "./pages/Dashboard/Dashboard";
 
-    const handleLogin = () => {
-        navigate("/dashboard");
-    };
+function ProtectedRoute({ children }) {
 
-    const handleLogout = () => {
-        navigate("/login");
-    };
+    const admin = sessionStorage.getItem("admin");
 
-    return (
-        <Routes>
-            <Route path="/" element={<Navigate to="/login" replace />} />
+    if (!admin) {
+        return <Navigate to="/login" replace />;
+    }
 
-            <Route
-                path="/login"
-                element={<Login onLogin={handleLogin} />}
-            />
-
-            <Route
-                path="/dashboard"
-                element={<Dashboard onLogout={handleLogout} />}
-            />
-        </Routes>
-    );
+    return children;
 }
 
 function App() {
+
     return (
         <BrowserRouter>
-            <AppContent />
+
+            <Routes>
+
+                <Route
+                    path="/"
+                    element={<Navigate to="/login" replace />}
+                />
+
+                <Route
+                    path="/login"
+                    element={<Login />}
+                />
+
+                <Route
+                    path="/dashboard"
+                    element={
+                        <ProtectedRoute>
+                            <Dashboard />
+                        </ProtectedRoute>
+                    }
+                />
+
+                <Route
+                    path="*"
+                    element={<Navigate to="/login" replace />}
+                />
+
+            </Routes>
+
         </BrowserRouter>
     );
 }
