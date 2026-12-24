@@ -24,6 +24,7 @@ public class Department {
     public Department() {
     }
 
+    
     // Getters and Setters
 
     public Long getDepartmentId() {

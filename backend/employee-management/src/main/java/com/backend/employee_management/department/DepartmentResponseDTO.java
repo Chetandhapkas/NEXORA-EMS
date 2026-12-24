@@ -19,6 +19,7 @@ public class DepartmentResponseDTO {
         this.departmentId = departmentId;
         this.departmentName = departmentName;
         this.description = description;
+        
     }
 
     // Getters and Setters

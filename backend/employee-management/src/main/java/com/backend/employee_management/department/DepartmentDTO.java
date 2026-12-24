@@ -1,18 +1,37 @@
 package com.backend.employee_management.department;
 
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.*;
 
-public class DepartmentDTO {
+@Entity
+@Table(name = "department")
+public class Department {
 
-    @NotBlank(message = "Department name is required")
-    @Size(max = 100, message = "Department name cannot exceed 100 characters")
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "department_id")
+    private Long departmentId;
+
+    @Column(name = "department_name",
+            nullable = false,
+            unique = true,
+            length = 100)
     private String departmentName;
 
-    @Size(max = 255, message = "Description cannot exceed 255 characters")
+    @Column(length = 255)
     private String description;
 
-    public DepartmentDTO() {
+    // Default Constructor
+    public Department() {
+    }
+
+    // Getters and Setters
+
+    public Long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
     }
 
     public String getDepartmentName() {
@@ -27,6 +46,7 @@ public class DepartmentDTO {
         return description;
     }
 
+    
     public void setDescription(String description) {
         this.description = description;
     }
