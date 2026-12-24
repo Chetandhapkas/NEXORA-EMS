@@ -1,291 +1,502 @@
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, {
+    useEffect,
+    useMemo,
+    useState,
+    useCallback
+} from "react";
 
-import EmployeeForm from "../../components/Employee/EmployeeForm";
-import EmployeeTable from "../../components/Employee/EmployeeTable";
-import SearchBar from "../../components/Employee/SearchBar";
+import { useNavigate, useLocation } from "react-router-dom";
+
+import EmployeeForm from "../../components/EmployeeForm/EmployeeForm";
+import EmployeeTable from "../../components/EmployeeTable/EmployeeTable";
+import SearchBar from "../../components/SearchBar/SearchBar";
 
 import {
-  getEmployees,
-  createEmployee,
-  updateEmployee,
-  deleteEmployee,
+    getEmployees,
+    createEmployee,
+    updateEmployee,
+    deleteEmployee
 } from "../../services/employeeService";
 
 import "./Employees.css";
 
 function EmployeeList() {
-  const [employees, setEmployees] = useState([]);
-  const [search, setSearch] = useState("");
-  const [department, setDepartment] = useState("");
 
-  const [showForm, setShowForm] = useState(false);
-  const [selectedEmployee, setSelectedEmployee] = useState(null);
+    const navigate = useNavigate();
+    const location = useLocation();
 
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
+    const [employees, setEmployees] = useState([]);
 
-  // Fetch employees from backend
-  const fetchEmployees = async () => {
-    try {
-      setLoading(true);
-      setError("");
+    const [search, setSearch] = useState("");
+    const [department, setDepartment] = useState("");
 
-      const response = await getEmployees();
+    const [showForm, setShowForm] = useState(false);
+    const [selectedEmployee, setSelectedEmployee] = useState(null);
 
-      const records = Array.isArray(response)
-        ? response
-        : response?.content ??
-          response?.employees ??
-          response?.data ??
-          [];
+    const [loading, setLoading] = useState(true);
+    const [saving, setSaving] = useState(false);
 
-      if (!Array.isArray(records)) {
-        throw new Error("Invalid employee response from server.");
-      }
+    const [error, setError] = useState("");
+    const [message, setMessage] = useState("");
 
-      setEmployees(records);
-    } catch (err) {
-      setError(err.message || "Unable to load employees.");
-    } finally {
-      setLoading(false);
-    }
-  };
+    // Get employee ID from backend response
+    const getEmployeeId = (employee) => {
+        return employee?.employeeId ?? employee?.id;
+    };
 
-  useEffect(() => {
-    fetchEmployees();
-  }, []);
+    // Get employee name
+    const getEmployeeName = (employee) => {
+        return (
+            employee?.name ||
+            employee?.fullName ||
+            employee?.employeeName ||
+            `${employee?.firstName || ""} ${employee?.lastName || ""}`.trim() ||
+            "Unknown Employee"
+        );
+    };
 
-  // Search and department filtering
-  const filteredEmployees = useMemo(() => {
-    return employees.filter((employee) => {
-      const matchesSearch = (employee.name || "")
-        .toLowerCase()
-        .includes(search.toLowerCase().trim());
+    // Get department name
+    const getDepartmentName = (employee) => {
 
-      const matchesDepartment =
-        !department ||
-        employee.department?.toLowerCase() === department.toLowerCase();
-
-      return matchesSearch && matchesDepartment;
-    });
-  }, [employees, search, department]);
-
-  // Register or update employee
-  const handleSave = async (employeeData) => {
-    try {
-      setSaving(true);
-      setError("");
-      setMessage("");
-
-      if (selectedEmployee) {
-        const id =
-          selectedEmployee.id ?? selectedEmployee.employeeId;
-
-        if (id == null) {
-          throw new Error("Employee ID is missing.");
+        if (
+            typeof employee?.department === "object" &&
+            employee.department !== null
+        ) {
+            return (
+                employee.department.departmentName ||
+                employee.department.name ||
+                ""
+            );
         }
 
-        await updateEmployee(id, employeeData);
-        setMessage("Employee updated successfully!");
-      } else {
-        await createEmployee(employeeData);
-        setMessage("Employee registered successfully!");
-      }
+        return (
+            employee?.departmentName ||
+            employee?.department ||
+            ""
+        );
+    };
 
-      setShowForm(false);
-      setSelectedEmployee(null);
+    // Get readable backend error
+    const getErrorMessage = (err) => {
+        return (
+            err?.response?.data?.message ||
+            err?.response?.data?.error ||
+            err?.message ||
+            "Something went wrong. Please try again."
+        );
+    };
 
-      await fetchEmployees();
-    } catch (err) {
-      setError(err.message || "Unable to save employee.");
-    } finally {
-      setSaving(false);
-    }
-  };
+    // Fetch employees
+    const fetchEmployees = useCallback(async () => {
 
-  // Open edit form
-  const handleEdit = (employee) => {
-    setSelectedEmployee(employee);
-    setShowForm(true);
-    setError("");
-    setMessage("");
-  };
+        try {
+            setLoading(true);
+            setError("");
 
-  // Delete employee
-  const handleDelete = async (id) => {
-    if (id == null) {
-      setError("Employee ID is missing.");
-      return;
-    }
+            const response = await getEmployees();
 
-    const confirmed = window.confirm(
-      "Are you sure you want to delete this employee?"
-    );
+            const data = response?.data ?? response;
 
-    if (!confirmed) return;
+            const records = Array.isArray(data)
+                ? data
+                : data?.content ??
+                  data?.employees ??
+                  data?.data ??
+                  [];
 
-    try {
-      setError("");
-      setMessage("");
+            if (!Array.isArray(records)) {
+                throw new Error("Invalid employee data received from backend.");
+            }
 
-      await deleteEmployee(id);
+            setEmployees(records);
 
-      setMessage("Employee deleted successfully!");
+            return true;
 
-      await fetchEmployees();
-    } catch (err) {
-      setError(err.message || "Unable to delete employee.");
-    }
-  };
+        } catch (err) {
 
-  const handleAddNew = () => {
-    setSelectedEmployee(null);
-    setShowForm(true);
-    setError("");
-    setMessage("");
-  };
+            setEmployees([]);
+            setError(getErrorMessage(err));
 
-  const handleCancel = () => {
-    setShowForm(false);
-    setSelectedEmployee(null);
-    setError("");
-  };
+            return false;
 
-  return (
-    <div className="employees-page">
+        } finally {
+            setLoading(false);
+        }
 
-      {/* Page heading */}
-      <div className="page-heading">
-        <div>
-          <p className="page-eyebrow">WORKFORCE MANAGEMENT</p>
-          <h1>Employee Management</h1>
-          <p className="page-subtitle">
-            Manage employee information and records in one place.
-          </p>
-        </div>
+    }, []);
 
-        {!showForm && (
-          <button
-            className="btn-primary add-employee-btn"
-            onClick={handleAddNew}
-          >
-            + Add Employee
-          </button>
-        )}
-      </div>
+    // Load employees when page opens
+    useEffect(() => {
+        fetchEmployees();
+    }, [fetchEmployees]);
 
-      {/* Notifications */}
-      {error && (
-        <div className="alert alert-error">
-          {error}
-          <button onClick={() => setError("")}>×</button>
-        </div>
-      )}
+    // Open add form when Dashboard navigates to /employees/add
+    useEffect(() => {
 
-      {message && (
-        <div className="alert alert-success">
-          {message}
-          <button onClick={() => setMessage("")}>×</button>
-        </div>
-      )}
+        if (location.pathname === "/employees/add") {
 
-      {/* Dashboard statistics */}
-      <div className="employee-stats">
+            setSelectedEmployee(null);
+            setShowForm(true);
+            setError("");
+            setMessage("");
 
-        <div className="stat-card">
-<div className="stat-icon stat-blue">
-  👥
-</div>          <div>
-            <p>Total Employees</p>
-            <h2>{employees.length}</h2>
-          </div>
-        </div>
+        } else if (location.pathname === "/employees") {
 
-        <div className="stat-card">
-          <div className="stat-icon stat-purple">▦</div>
-          <div>
-            <p>Departments</p>
-            <h2>
-              {new Set(
-                employees.map((e) => e.department).filter(Boolean)
-              ).size}
-            </h2>
-          </div>
-        </div>
+            setShowForm(false);
+            setSelectedEmployee(null);
 
-        <div className="stat-card">
-          <div className="stat-icon stat-green">✓</div>
-          <div>
-            <p>Filtered Records</p>
-            <h2>{filteredEmployees.length}</h2>
-          </div>
-        </div>
+        }
 
-      </div>
+    }, [location.pathname]);
 
-      {/* Registration and edit form */}
-      {showForm && (
-        <section className="content-card form-card">
-          <div className="section-heading">
-            <div>
-              <h2>
-                {selectedEmployee
-                  ? "Update Employee"
-                  : "Register New Employee"}
-              </h2>
-              <p>Enter the employee details below.</p>
+    // Search and department filtering
+    const filteredEmployees = useMemo(() => {
+
+        return employees.filter((employee) => {
+
+            const employeeName =
+                getEmployeeName(employee).toLowerCase();
+
+            const employeeDepartment =
+                getDepartmentName(employee).toLowerCase();
+
+            const matchesSearch = employeeName.includes(
+                search.trim().toLowerCase()
+            );
+
+            const matchesDepartment =
+                !department ||
+                employeeDepartment === department.toLowerCase();
+
+            return matchesSearch && matchesDepartment;
+
+        });
+
+    }, [employees, search, department]);
+
+    // Add or update employee
+    const handleSave = async (employeeData) => {
+
+        try {
+
+            setSaving(true);
+            setError("");
+            setMessage("");
+
+            if (selectedEmployee) {
+
+                const id = getEmployeeId(selectedEmployee);
+
+                if (id == null) {
+                    throw new Error("Employee ID is missing.");
+                }
+
+                await updateEmployee(id, employeeData);
+
+                setMessage("Employee updated successfully!");
+
+            } else {
+
+                await createEmployee(employeeData);
+
+                setMessage("Employee registered successfully!");
+
+            }
+
+            setShowForm(false);
+            setSelectedEmployee(null);
+
+            navigate("/employees");
+
+            await fetchEmployees();
+
+        } catch (err) {
+
+            setError(getErrorMessage(err));
+
+        } finally {
+
+            setSaving(false);
+
+        }
+    };
+
+    // Open edit form
+    const handleEdit = (employee) => {
+
+        setSelectedEmployee(employee);
+        setShowForm(true);
+
+        setError("");
+        setMessage("");
+
+    };
+
+    // Delete employee
+    const handleDelete = async (id) => {
+
+        if (id == null) {
+            setError("Employee ID is missing.");
+            return;
+        }
+
+        const confirmed = window.confirm(
+            "Are you sure you want to delete this employee?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+
+            setError("");
+            setMessage("");
+
+            await deleteEmployee(id);
+
+            setMessage("Employee deleted successfully!");
+
+            await fetchEmployees();
+
+        } catch (err) {
+
+            setError(getErrorMessage(err));
+
+        }
+    };
+
+    // Open add employee form
+    const handleAddNew = () => {
+
+        setSelectedEmployee(null);
+        setShowForm(true);
+
+        setError("");
+        setMessage("");
+
+        navigate("/employees/add");
+
+    };
+
+    // Close form
+    const handleCancel = () => {
+
+        setShowForm(false);
+        setSelectedEmployee(null);
+
+        setError("");
+        setMessage("");
+
+        navigate("/employees");
+
+    };
+
+    // Calculate department count
+    const departmentCount = useMemo(() => {
+
+        const departments = employees
+            .map((employee) => getDepartmentName(employee).trim())
+            .filter(Boolean);
+
+        return new Set(
+            departments.map((name) => name.toLowerCase())
+        ).size;
+
+    }, [employees]);
+
+    return (
+
+        <div className="employees-page">
+
+            {/* Page heading */}
+            <div className="page-heading">
+
+                <div>
+                    <p className="page-eyebrow">
+                        WORKFORCE MANAGEMENT
+                    </p>
+
+                    <h1>Employee Management</h1>
+
+                    <p className="page-subtitle">
+                        Manage employee information and records in one place.
+                    </p>
+                </div>
+
+                {!showForm && (
+                    <button
+                        type="button"
+                        className="btn-primary add-employee-btn"
+                        onClick={handleAddNew}
+                    >
+                        + Add Employee
+                    </button>
+                )}
+
             </div>
-          </div>
 
-          <EmployeeForm
-            employee={selectedEmployee}
-            onSubmit={handleSave}
-            onCancel={handleCancel}
-            saving={saving}
-          />
-        </section>
-      )}
+            {/* Error message */}
+            {error && (
+                <div className="alert alert-error" role="alert">
 
-      {/* Employee records */}
-      <section className="content-card">
+                    <span>{error}</span>
 
-        <div className="section-heading records-heading">
-          <div>
-            <h2>Employee Records</h2>
-            <p>View, search and manage employee details.</p>
-          </div>
+                    <button
+                        type="button"
+                        aria-label="Close error message"
+                        onClick={() => setError("")}
+                    >
+                        ×
+                    </button>
 
-          <span className="record-count">
-            {filteredEmployees.length} Records
-          </span>
+                </div>
+            )}
+
+            {/* Success message */}
+            {message && (
+                <div className="alert alert-success" role="status">
+
+                    <span>{message}</span>
+
+                    <button
+                        type="button"
+                        aria-label="Close success message"
+                        onClick={() => setMessage("")}
+                    >
+                        ×
+                    </button>
+
+                </div>
+            )}
+
+            {/* Employee statistics */}
+            <div className="employee-stats">
+
+                <div className="stat-card">
+                    <div className="stat-icon stat-blue">
+                        👥
+                    </div>
+
+                    <div>
+                        <p>Total Employees</p>
+                        <h2>{loading ? "..." : employees.length}</h2>
+                    </div>
+                </div>
+
+                <div className="stat-card">
+                    <div className="stat-icon stat-purple">
+                        ▦
+                    </div>
+
+                    <div>
+                        <p>Departments</p>
+                        <h2>{loading ? "..." : departmentCount}</h2>
+                    </div>
+                </div>
+
+                <div className="stat-card">
+                    <div className="stat-icon stat-green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <p>Filtered Records</p>
+                        <h2>{loading ? "..." : filteredEmployees.length}</h2>
+                    </div>
+                </div>
+
+            </div>
+
+            {/* Add and edit employee form */}
+            {showForm && (
+
+                <section className="content-card form-card">
+
+                    <div className="section-heading">
+
+                        <div>
+                            <h2>
+                                {selectedEmployee
+                                    ? "Update Employee"
+                                    : "Register New Employee"}
+                            </h2>
+
+                            <p>
+                                Enter the employee details below.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <EmployeeForm
+                        employee={selectedEmployee}
+                        onSubmit={handleSave}
+                        onCancel={handleCancel}
+                        saving={saving}
+                    />
+
+                </section>
+
+            )}
+
+            {/* Employee records */}
+            <section className="content-card">
+
+                <div className="section-heading records-heading">
+
+                    <div>
+                        <h2>Employee Records</h2>
+
+                        <p>
+                            View, search and manage employee details.
+                        </p>
+                    </div>
+
+                    <span className="record-count">
+                        {loading ? "Loading..." : `${filteredEmployees.length} Records`}
+                    </span>
+
+                </div>
+
+                {/* Search and department filter */}
+                <SearchBar
+                    search={search}
+                    setSearch={setSearch}
+                    department={department}
+                    setDepartment={setDepartment}
+                />
+
+                {/* Employee table */}
+                {loading ? (
+
+                    <div className="loading-state">
+                        Loading employee records...
+                    </div>
+
+                ) : error && employees.length === 0 ? (
+
+                    <div className="loading-state">
+                        Unable to load employees. Check your backend connection.
+                    </div>
+
+                ) : (
+
+                    <div className="employee-table-scroll">
+                        <EmployeeTable
+                            employees={filteredEmployees}
+                            onEdit={handleEdit}
+                            onDelete={handleDelete}
+                        />
+                    </div>
+
+                )}
+
+            </section>
+
         </div>
-
-        <SearchBar
-          search={search}
-          setSearch={setSearch}
-          department={department}
-          setDepartment={setDepartment}
-        />
-
-        {loading ? (
-          <div className="loading-state">
-            Loading employee records...
-          </div>
-        ) : (
-          <EmployeeTable
-            employees={filteredEmployees}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-          />
-        )}
-
-      </section>
-
-    </div>
-  );
+    );
 }
 
 export default EmployeeList;

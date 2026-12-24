@@ -1,279 +1,384 @@
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import {
-  Users,
-  UserCheck,
-  Building2,
-  UserPlus,
-  Search,
-  Bell,
-  LayoutDashboard,
-  BriefcaseBusiness,
-  Settings,
-  LogOut
+    Users,
+    UserCheck,
+    Building2,
+    UserPlus,
+    ArrowRight,
+    RefreshCw
 } from "lucide-react";
+
+import { getEmployees } from "../../services/employeeService";
 
 import "./Dashboard.css";
 
 function Dashboard() {
 
-  const navigate = useNavigate();
+    const navigate = useNavigate();
 
-  const employees = [
-    {
-      id: "EMP001",
-      name: "Rahul Sharma",
-      email: "rahul@gmail.com",
-      department: "IT",
-      designation: "Java Developer",
-      status: "Active"
-    },
-    {
-      id: "EMP002",
-      name: "Priya Patil",
-      email: "priya@gmail.com",
-      department: "HR",
-      designation: "HR Executive",
-      status: "Active"
-    },
-    {
-      id: "EMP003",
-      name: "Amit Verma",
-      email: "amit@gmail.com",
-      department: "Finance",
-      designation: "Accountant",
-      status: "Active"
-    },
-    {
-      id: "EMP004",
-      name: "Sneha Joshi",
-      email: "sneha@gmail.com",
-      department: "Marketing",
-      designation: "Marketing Executive",
-      status: "Active"
-    }
-  ];
+    const [employees, setEmployees] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  const totalEmployees = 4;
-  const activeEmployees = 4;
-  const departments = 4;
+    // Get employee name
+    const getEmployeeName = (employee) => {
+        return (
+            employee.fullName ||
+            employee.name ||
+            employee.employeeName ||
+            `${employee.firstName || ""} ${employee.lastName || ""}`.trim() ||
+            "Unknown Employee"
+        );
+    };
 
-  const handleLogout = () => {
-    navigate("/login");
-  };
+    // Get department name
+    const getDepartment = (employee) => {
 
-  return (
-    <div className="dashboard-container">
+        if (typeof employee.department === "object" && employee.department !== null) {
+            return (
+                employee.department.departmentName ||
+                employee.department.name ||
+                "Not Assigned"
+            );
+        }
 
-      {/* Sidebar */}
-      <aside className="sidebar">
+        return (
+            employee.department ||
+            employee.departmentName ||
+            "Not Assigned"
+        );
+    };
 
-        <div className="sidebar-logo">
-          <Users size={28} />
-          <h2>EmployeeMS</h2>
-        </div>
+    // Get employee ID
+    const getEmployeeId = (employee) => {
+        return employee.id ?? employee.employeeId ?? "N/A";
+    };
 
-        <div className="sidebar-menu">
+    // Get employee status
+    const getEmployeeStatus = (employee) => {
+        return employee.status || "Not Specified";
+    };
 
-          <p className="menu-heading">MAIN MENU</p>
+    // Fetch employees from backend
+    const fetchEmployees = async () => {
 
-          <button
-            className="menu-item active"
-            onClick={() => navigate("/dashboard")}
-          >
-            <LayoutDashboard size={19} />
-            Dashboard
-          </button>
+        try {
+            setLoading(true);
+            setError("");
 
-          <button
-            className="menu-item"
-            onClick={() => navigate("/employees")}
-          >
-            <Users size={19} />
-            Employees
-          </button>
+            const response = await getEmployees();
 
-          <button
-            className="menu-item"
-            onClick={() => navigate("/employees/add")}
-          >
-            <UserPlus size={19} />
-            Add Employee
-          </button>
+            const data = response?.data ?? response;
 
-          <p className="menu-heading">GENERAL</p>
+            const records = Array.isArray(data)
+                ? data
+                : data?.content ??
+                  data?.employees ??
+                  data?.data ??
+                  [];
 
-          <button className="menu-item">
-            <BriefcaseBusiness size={19} />
-            Departments
-          </button>
+            if (!Array.isArray(records)) {
+                throw new Error("Invalid employee data received.");
+            }
 
-          <button className="menu-item">
-            <Settings size={19} />
-            Settings
-          </button>
+            setEmployees(records);
 
-        </div>
+        } catch (err) {
 
-        <button className="logout-button" onClick={handleLogout}>
-          <LogOut size={19} />
-          Logout
-        </button>
+            setError(
+                err?.response?.data?.message ||
+                err?.response?.data?.error ||
+                err.message ||
+                "Unable to load employee records."
+            );
 
-      </aside>
+        } finally {
+            setLoading(false);
+        }
+    };
 
-      {/* Main Content */}
-      <main className="dashboard-main">
+    useEffect(() => {
+        fetchEmployees();
+    }, []);
 
-        {/* Navbar */}
-        <header className="dashboard-navbar">
+    // Dashboard statistics
+    const totalEmployees = employees.length;
 
-          <div>
-            <h2>Dashboard</h2>
-            <p>Welcome back, Admin!</p>
-          </div>
+    const activeEmployees = employees.filter(
+        employee =>
+            String(employee.status || "").toLowerCase() === "active"
+    ).length;
 
-          <div className="navbar-right">
+    const departments = new Set(
+        employees
+            .map(employee => getDepartment(employee))
+            .filter(department => department !== "Not Assigned")
+            .map(department => String(department).toLowerCase())
+    ).size;
 
-            <button className="notification-button" aria-label="Notifications">
-              <Bell size={20} />
-            </button>
+    // Latest five employees
+    const recentEmployees = [...employees].slice(-5).reverse();
 
-            <div className="admin-profile">
-              <div className="admin-avatar">A</div>
-              <div>
-                <h4>Administrator</h4>
-                <span>Admin</span>
-              </div>
+    return (
+        <div className="dashboard-page">
+
+            {/* Dashboard Header */}
+            <div className="dashboard-heading">
+
+                <div>
+                    <span className="dashboard-subtitle">
+                        OVERVIEW
+                    </span>
+
+                    <h1>Dashboard</h1>
+
+                    <p>
+                        Welcome back, Administrator! Here's what's happening in your organization.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    className="dashboard-add-btn"
+                    onClick={() => navigate("/employees/add")}
+                >
+                    <UserPlus size={18} />
+                    Add Employee
+                </button>
+
             </div>
 
-          </div>
+            {/* Error Message */}
+            {error && (
+                <div className="dashboard-error">
 
-        </header>
+                    <span>{error}</span>
 
-        {/* Dashboard Content */}
-        <section className="dashboard-content">
+                    <button
+                        type="button"
+                        onClick={fetchEmployees}
+                        disabled={loading}
+                    >
+                        <RefreshCw size={15} />
+                        Retry
+                    </button>
 
-          <div className="welcome-section">
-            <div>
-              <h1>Employee Overview</h1>
-              <p>Manage your employees and monitor company information.</p>
-            </div>
+                </div>
+            )}
 
-            <button
-              className="add-employee-btn"
-              onClick={() => navigate("/employees/add")}
-            >
-              <UserPlus size={18} />
-              Add Employee
-            </button>
-          </div>
+            {/* Statistics Cards */}
+            <div className="dashboard-stats">
 
-          {/* Statistics Cards */}
-          <div className="stats-container">
+                <div className="dashboard-stat-card">
 
-            <div className="stat-card">
-              <div className="stat-icon blue">
-                <Users size={25} />
-              </div>
-              <div>
-                <p>Total Employees</p>
-                <h2>{totalEmployees}</h2>
-              </div>
-            </div>
-
-            <div className="stat-card">
-              <div className="stat-icon green">
-                <UserCheck size={25} />
-              </div>
-              <div>
-                <p>Active Employees</p>
-                <h2>{activeEmployees}</h2>
-              </div>
-            </div>
-
-            <div className="stat-card">
-              <div className="stat-icon orange">
-                <Building2 size={25} />
-              </div>
-              <div>
-                <p>Departments</p>
-                <h2>{departments}</h2>
-              </div>
-            </div>
-
-          </div>
-
-          {/* Recent Employees */}
-          <div className="employee-section">
-
-            <div className="section-header">
-              <div>
-                <h2>Recent Employees</h2>
-                <p>Recently added employee records</p>
-              </div>
-
-              <button
-                className="view-all-btn"
-                onClick={() => navigate("/employees")}
-              >
-                View All
-              </button>
-            </div>
-
-            <div className="table-wrapper">
-
-              <table className="employee-table">
-
-                <thead>
-                  <tr>
-                    <th>Employee ID</th>
-                    <th>Name</th>
-                    <th>Department</th>
-                    <th>Designation</th>
-                    <th>Status</th>
-                  </tr>
-                </thead>
-
-                <tbody>
-                  {employees.map((employee) => (
-                    <tr key={employee.id}>
-                      <td>{employee.id}</td>
-                      <td>
-                        <div className="employee-name">
-                          <div className="employee-avatar">
-                            {employee.name.charAt(0)}
-                          </div>
-                          <div>
-                            <strong>{employee.name}</strong>
-                            <small>{employee.email}</small>
-                          </div>
+                    <div className="dashboard-stat-top">
+                        <div className="dashboard-stat-icon blue">
+                            <Users size={23} />
                         </div>
-                      </td>
-                      <td>{employee.department}</td>
-                      <td>{employee.designation}</td>
-                      <td>
-                        <span className="status-active">
-                          {employee.status}
-                        </span>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
 
-              </table>
+                        <span className="stat-label">
+                            EMPLOYEES
+                        </span>
+                    </div>
+
+                    <h2>
+                        {loading ? "..." : totalEmployees}
+                    </h2>
+
+                    <p>Total registered employees</p>
+
+                </div>
+
+                <div className="dashboard-stat-card">
+
+                    <div className="dashboard-stat-top">
+                        <div className="dashboard-stat-icon green">
+                            <UserCheck size={23} />
+                        </div>
+
+                        <span className="stat-label">
+                            ACTIVE
+                        </span>
+                    </div>
+
+                    <h2>
+                        {loading ? "..." : activeEmployees}
+                    </h2>
+
+                    <p>Currently active employees</p>
+
+                </div>
+
+                <div className="dashboard-stat-card">
+
+                    <div className="dashboard-stat-top">
+                        <div className="dashboard-stat-icon purple">
+                            <Building2 size={23} />
+                        </div>
+
+                        <span className="stat-label">
+                            DEPARTMENTS
+                        </span>
+                    </div>
+
+                    <h2>
+                        {loading ? "..." : departments}
+                    </h2>
+
+                    <p>Departments with employees</p>
+
+                </div>
 
             </div>
 
-          </div>
+            {/* Recent Employees Section */}
+            <section className="dashboard-employee-section">
 
-        </section>
+                <div className="dashboard-section-header">
 
-      </main>
+                    <div>
+                        <span className="dashboard-section-tag">
+                            EMPLOYEE RECORDS
+                        </span>
 
-    </div>
-  );
+                        <h2>Recent Employees</h2>
+
+                        <p>
+                            Overview of recently added employees.
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        className="dashboard-view-all"
+                        onClick={() => navigate("/employees")}
+                    >
+                        View All
+                        <ArrowRight size={16} />
+                    </button>
+
+                </div>
+
+                {/* Employee Table */}
+                <div className="dashboard-table-wrapper">
+
+                    <table className="dashboard-table">
+
+                        <thead>
+                            <tr>
+                                <th>Employee ID</th>
+                                <th>Employee Details</th>
+                                <th>Department</th>
+                                <th>Designation</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {loading ? (
+
+                                <tr>
+                                    <td colSpan="5" className="dashboard-empty">
+                                        Loading employee records...
+                                    </td>
+                                </tr>
+
+                            ) : recentEmployees.length === 0 ? (
+
+                                <tr>
+                                    <td colSpan="5" className="dashboard-empty">
+                                        No employee records found.
+                                        <br />
+                                        Add your first employee to get started.
+                                    </td>
+                                </tr>
+
+                            ) : (
+
+                                recentEmployees.map((employee, index) => {
+
+                                    const name = getEmployeeName(employee);
+                                    const status = getEmployeeStatus(employee);
+                                    const employeeId = getEmployeeId(employee);
+
+                                    return (
+                                        <tr
+                                            key={
+                                                employeeId !== "N/A"
+                                                    ? employeeId
+                                                    : index
+                                            }
+                                        >
+
+                                            <td>
+                                                <span className="dashboard-employee-id">
+                                                    {employeeId}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <div className="dashboard-employee-name">
+
+                                                    <div className="dashboard-avatar">
+                                                        {name.charAt(0).toUpperCase()}
+                                                    </div>
+
+                                                    <div>
+                                                        <strong>{name}</strong>
+
+                                                        <small>
+                                                            {employee.email || "No email"}
+                                                        </small>
+                                                    </div>
+
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                {getDepartment(employee)}
+                                            </td>
+
+                                            <td>
+                                                {employee.designation || "Not Assigned"}
+                                            </td>
+
+                                            <td>
+                                                <span
+                                                    className={
+                                                        String(status).toLowerCase() === "active"
+                                                            ? "dashboard-status-active"
+                                                            : "dashboard-status-other"
+                                                    }
+                                                >
+                                                    {status}
+                                                </span>
+                                            </td>
+
+                                        </tr>
+                                    );
+
+                                })
+
+                            )}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div className="dashboard-table-footer">
+                    Showing {loading ? 0 : recentEmployees.length} of {totalEmployees} employees
+                </div>
+
+            </section>
+
+        </div>
+    );
 }
 
 export default Dashboard;

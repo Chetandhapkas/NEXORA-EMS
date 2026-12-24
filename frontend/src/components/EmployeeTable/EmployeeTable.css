@@ -1,0 +1,321 @@
+
+/* =================================
+   EMPLOYEE TABLE WRAPPER
+================================= */
+
+.employee-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(30, 55, 90, 0.04);
+}
+
+.employee-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* =================================
+   TABLE HEADER
+================================= */
+
+.employee-table thead {
+    background: #f5f8fd;
+}
+
+.employee-table th {
+    padding: 17px 15px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.55px;
+    white-space: nowrap;
+    border-bottom: 1px solid #e9eef6;
+}
+
+.employee-actions-heading {
+    text-align: center;
+}
+
+/* =================================
+   TABLE BODY
+================================= */
+
+.employee-table td {
+    padding: 16px 15px;
+    color: #475569;
+    font-size: 12px;
+    border-bottom: 1px solid #edf1f7;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.employee-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.employee-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.employee-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* =================================
+   EMPLOYEE INFORMATION
+================================= */
+
+.employee-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.employee-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #e8efff, #dce7ff);
+    color: #365fbd;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.employee-details strong {
+    display: block;
+    color: #263449;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.employee-details small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #8995a8;
+    font-size: 10px;
+}
+
+.employee-details small svg {
+    flex-shrink: 0;
+    color: #8b9bb4;
+}
+
+/* =================================
+   CONTACT AND DATE
+================================= */
+
+.employee-contact,
+.employee-date {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+}
+
+.employee-contact svg,
+.employee-date svg {
+    color: #6284c9;
+    flex-shrink: 0;
+}
+
+/* =================================
+   DEPARTMENT
+================================= */
+
+.department-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #edf3ff;
+    color: #4268b5;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+/* =================================
+   DESIGNATION
+================================= */
+
+.employee-designation {
+    color: #475569;
+    font-size: 12px;
+    font-weight: 550;
+}
+
+/* =================================
+   ACTION BUTTONS
+================================= */
+
+.employee-table-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+}
+
+/* Common button styling */
+
+.employee-edit-btn,
+.employee-delete-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    min-width: 75px;
+    padding: 8px 11px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+/* Edit button */
+
+.employee-edit-btn {
+    color: #3566c5;
+    background: #edf3ff;
+    border: 1px solid #dce7ff;
+}
+
+.employee-edit-btn:hover {
+    color: #ffffff;
+    background: #3566c5;
+    border-color: #3566c5;
+    box-shadow: 0 3px 8px rgba(53, 102, 197, 0.18);
+    transform: translateY(-1px);
+}
+
+.employee-edit-btn:active {
+    transform: translateY(0);
+}
+
+/* Delete button */
+
+.employee-delete-btn {
+    color: #dc5050;
+    background: #fff1f1;
+    border: 1px solid #ffdddd;
+}
+
+.employee-delete-btn:hover:not(:disabled) {
+    color: #ffffff;
+    background: #dc5050;
+    border-color: #dc5050;
+    box-shadow: 0 3px 8px rgba(220, 80, 80, 0.18);
+    transform: translateY(-1px);
+}
+
+.employee-delete-btn:active {
+    transform: translateY(0);
+}
+
+.employee-delete-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Keyboard focus */
+
+.employee-edit-btn:focus-visible,
+.employee-delete-btn:focus-visible {
+    outline: 3px solid #a9c5ff;
+    outline-offset: 2px;
+}
+
+/* =================================
+   EMPTY STATE
+================================= */
+
+.employee-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 260px;
+    padding: 35px 20px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 12px;
+}
+
+.employee-empty-icon {
+    width: 68px;
+    height: 68px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 18px;
+    background: #edf3ff;
+    color: #4268b5;
+    margin-bottom: 16px;
+}
+
+.employee-empty-state h3 {
+    color: #263449;
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 9px;
+}
+
+.employee-empty-state p {
+    max-width: 350px;
+    color: #8995a8;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+    .employee-table {
+        min-width: 900px;
+    }
+
+    .employee-table th {
+        padding: 14px 12px;
+    }
+
+    .employee-table td {
+        padding: 13px 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .employee-table-wrapper {
+        border-radius: 9px;
+    }
+
+    .employee-table-actions {
+        gap: 7px;
+    }
+
+    .employee-edit-btn,
+    .employee-delete-btn {
+        padding: 8px 9px;
+        min-width: 68px;
+    }
+
+}

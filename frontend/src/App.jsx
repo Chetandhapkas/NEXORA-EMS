@@ -1,80 +1,77 @@
 
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import React from "react";
-import {
-  BrowserRouter,
-  Routes,
-  Route,
-  Navigate,
-} from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 
 import Login from "./pages/Login/Login";
-
 import Dashboard from "./pages/Dashboard/Dashboard";
-
-function ProtectedRoute({ children }) {
-
-    const admin = sessionStorage.getItem("admin");
-
-    if (!admin) {
-        return <Navigate to="/login" replace />;
-    }
-
-    return children;
-}
 import EmployeeList from "./pages/Employees/EmployeeList";
+import DepartmentList from "./pages/Departments/DepartmentList";
+import Settings from "./pages/Settings/Settings";
 
-// Inside your existing Routes:
-function App() {
+import Sidebar from "./components/Sidebar/Sidebar";
 
+import "./App.css";
+
+// Common admin page structure
+function AdminPages() {
     return (
-        <BrowserRouter>
+        <div className="app-layout">
 
-            <Routes>
+            <Sidebar />
 
-                <Route
-                    path="/"
-                    element={<Navigate to="/login" replace />}
-                />
+            <main className="app-main">
+                <Outlet />
+            </main>
 
-                <Route
-                    path="/login"
-                    element={<Login />}
-                />
+        </div>
+    );
+}
+
+function App() {
+    return (
+        <Routes>
+
+            {/* Login */}
+            <Route path="/" element={<Login />} />
+            <Route path="/login" element={<Login />} />
+
+            {/* Admin Pages */}
+            <Route element={<AdminPages />}>
 
                 <Route
                     path="/dashboard"
-                    element={
-                        <ProtectedRoute>
-                            <Dashboard />
-                        </ProtectedRoute>
-                    }
+                    element={<Dashboard />}
                 />
 
                 <Route
-                    path="*"
-                    element={<Navigate to="/login" replace />}
+                    path="/employees"
+                    element={<EmployeeList />}
                 />
 
-            </Routes>
+                <Route
+                    path="/employees/add"
+                    element={<EmployeeList />}
+                />
 
-        </BrowserRouter>
+                <Route
+                    path="/departments"
+                    element={<DepartmentList />}
+                />
+
+                <Route
+                    path="/settings"
+                    element={<Settings />}
+                />
+
+            </Route>
+
+            {/* Unknown Routes */}
+            <Route
+                path="*"
+                element={<Navigate to="/" replace />}
+            />
+
+        </Routes>
     );
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Navigate to="/login" replace />} />
-
-        <Route path="/login" element={<Login />} />
-
-        <Route path="/dashboard" element={<Dashboard />} />
-
-<Route path="/employees" element={<EmployeeList />} />
-
-        <Route path="*" element={<Navigate to="/login" replace />} />
-      </Routes>
-    </BrowserRouter>
-  );
 }
 
 export default App;
