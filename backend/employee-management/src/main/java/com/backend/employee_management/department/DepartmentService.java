@@ -9,12 +9,27 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
+@Transactional
 public class DepartmentService {
 
     private final DepartmentRepository departmentRepository;
 
     public DepartmentService(DepartmentRepository departmentRepository) {
         this.departmentRepository = departmentRepository;
+    }
+
+    // Generate Department ID
+    private String generateDepartmentId() {
+
+        int maxId = departmentRepository.findAll()
+                .stream()
+                .map(Department::getDepartmentId)
+                .filter(id -> id != null && id.matches("DEPT\\d+"))
+                .mapToInt(id -> Integer.parseInt(id.substring(4)))
+                .max()
+                .orElse(0);
+
+        return "DEPT" + (maxId + 1);
     }
 
     // Add Department
@@ -30,6 +45,7 @@ public class DepartmentService {
 
         Department department = new Department();
 
+        department.setDepartmentId(generateDepartmentId());
         department.setDepartmentName(name);
         department.setDescription(dto.getDescription());
 
@@ -39,6 +55,7 @@ public class DepartmentService {
     }
 
     // Get All Departments
+    @Transactional(readOnly = true)
     public List<DepartmentResponseDTO> getAllDepartments() {
 
         List<Department> departments = departmentRepository.findAll();
@@ -49,7 +66,8 @@ public class DepartmentService {
     }
 
     // Get Department By ID
-    public DepartmentResponseDTO getDepartmentById(Long id) {
+    @Transactional(readOnly = true)
+    public DepartmentResponseDTO getDepartmentById(String id) {
 
         Department department = findDepartment(id);
 
@@ -58,7 +76,7 @@ public class DepartmentService {
 
     // Update Department
     public DepartmentResponseDTO updateDepartment(
-            Long id, DepartmentDTO dto) {
+            String id, DepartmentDTO dto) {
 
         Department department = findDepartment(id);
 
@@ -83,8 +101,7 @@ public class DepartmentService {
     }
 
     // Delete Department
-    @Transactional
-    public void deleteDepartment(Long id) {
+    public void deleteDepartment(String id) {
 
         Department department = findDepartment(id);
 
@@ -93,14 +110,17 @@ public class DepartmentService {
     }
 
     // Find Department
-    private Department findDepartment(Long id) {
+    private Department findDepartment(String id) {
 
         return departmentRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Department not found with ID: " + id ) );
+                        new ResourceNotFoundException(
+                                "Department not found with ID: " + id
+                        )
+                );
     }
 
-    // Convert Entity to Response DTO
+    // Convert Entity To Response DTO
     private DepartmentResponseDTO convertToDTO(Department department) {
 
         DepartmentResponseDTO response = new DepartmentResponseDTO();

@@ -26,6 +26,20 @@ public class EmployeeService {
         this.departmentRepository = departmentRepository;
     }
 
+    // Generate Employee ID
+    private String generateEmployeeId() {
+
+        int maxId = employeeRepository.findAll()
+                .stream()
+                .map(Employee::getEmployeeId)
+                .filter(id -> id != null && id.matches("EMP\\d+"))
+                .mapToInt(id -> Integer.parseInt(id.substring(3)))
+                .max()
+                .orElse(100);
+
+        return "EMP" + (maxId + 1);
+    }
+
     // Add Employee
     public EmployeeResponseDTO addEmployee(EmployeeRequestDTO dto) {
 
@@ -47,6 +61,7 @@ public class EmployeeService {
 
         Employee employee = new Employee();
 
+        employee.setEmployeeId(generateEmployeeId());
         employee.setName(dto.getName().trim());
         employee.setEmail(email);
         employee.setPhone(dto.getPhone());
@@ -71,7 +86,7 @@ public class EmployeeService {
 
     // Get Employee By ID
     @Transactional(readOnly = true)
-    public EmployeeResponseDTO getEmployeeById(Long id) {
+    public EmployeeResponseDTO getEmployeeById(String id) {
 
         Employee employee = findEmployee(id);
 
@@ -80,7 +95,7 @@ public class EmployeeService {
 
     // Update Employee
     public EmployeeResponseDTO updateEmployee(
-            Long id, EmployeeRequestDTO dto) {
+            String id, EmployeeRequestDTO dto) {
 
         Employee employee = findEmployee(id);
 
@@ -115,7 +130,7 @@ public class EmployeeService {
     }
 
     // Delete Employee
-    public void deleteEmployee(Long id) {
+    public void deleteEmployee(String id) {
 
         Employee employee = findEmployee(id);
 
@@ -136,7 +151,7 @@ public class EmployeeService {
     // Filter Employees By Department
     @Transactional(readOnly = true)
     public List<EmployeeResponseDTO> filterByDepartment(
-            Long departmentId) {
+            String departmentId) {
 
         if (!departmentRepository.existsById(departmentId)) {
             throw new ResourceNotFoundException(
@@ -153,7 +168,7 @@ public class EmployeeService {
     // Search By Name And Department
     @Transactional(readOnly = true)
     public List<EmployeeResponseDTO> searchAndFilter(
-            String name, Long departmentId) {
+            String name, String departmentId) {
 
         if (!departmentRepository.existsById(departmentId)) {
             throw new ResourceNotFoundException(
@@ -169,7 +184,7 @@ public class EmployeeService {
     }
 
     // Find Employee
-    private Employee findEmployee(Long id) {
+    private Employee findEmployee(String id) {
 
         return employeeRepository.findById(id)
                 .orElseThrow(() ->

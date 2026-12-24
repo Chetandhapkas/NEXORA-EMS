@@ -11,9 +11,8 @@ import java.time.LocalDate;
 public class Employee {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "employee_id")
-    private Long employeeId;
+    @Column(name = "employee_id", length = 20, nullable = false)
+    private String employeeId;
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -40,11 +39,11 @@ public class Employee {
 
     // Getters and Setters
 
-    public Long getEmployeeId() {
+    public String getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(Long employeeId) {
+    public void setEmployeeId(String employeeId) {
         this.employeeId = employeeId;
     }
 

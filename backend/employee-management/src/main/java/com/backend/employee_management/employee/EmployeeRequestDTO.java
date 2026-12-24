@@ -30,13 +30,10 @@ public class EmployeeRequestDTO {
     private LocalDate joiningDate;
 
     @NotNull(message = "Department ID is required")
-    private Long departmentId;
+    private String departmentId;
 
-    // Default Constructor
     public EmployeeRequestDTO() {
     }
-
-    // Getters and Setters
 
     public String getName() {
         return name;
@@ -78,11 +75,11 @@ public class EmployeeRequestDTO {
         this.joiningDate = joiningDate;
     }
 
-    public Long getDepartmentId() {
+    public String getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(Long departmentId) {
+    public void setDepartmentId(String departmentId) {
         this.departmentId = departmentId;
     }
 }

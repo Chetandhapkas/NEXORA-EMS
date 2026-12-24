@@ -5,26 +5,23 @@ import java.time.LocalDate;
 
 public class EmployeeResponseDTO {
 
-    private Long employeeId;
+    private String employeeId;
     private String name;
     private String email;
     private String phone;
     private String designation;
     private LocalDate joiningDate;
-    private Long departmentId;
+    private String departmentId;
     private String departmentName;
 
-    // Default Constructor
     public EmployeeResponseDTO() {
     }
 
-    // Getters and Setters
-
-    public Long getEmployeeId() {
+    public String getEmployeeId() {
         return employeeId;
     }
 
-    public void setEmployeeId(Long employeeId) {
+    public void setEmployeeId(String employeeId) {
         this.employeeId = employeeId;
     }
 
@@ -68,11 +65,11 @@ public class EmployeeResponseDTO {
         this.joiningDate = joiningDate;
     }
 
-    public Long getDepartmentId() {
+    public String getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(Long departmentId) {
+    public void setDepartmentId(String departmentId) {
         this.departmentId = departmentId;
     }
 

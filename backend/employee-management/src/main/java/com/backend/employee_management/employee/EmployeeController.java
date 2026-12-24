@@ -2,7 +2,6 @@
 package com.backend.employee_management.employee;
 
 import jakarta.validation.Valid;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,7 +15,6 @@ public class EmployeeController {
 
     private final EmployeeService employeeService;
 
-    // Constructor Injection
     public EmployeeController(EmployeeService employeeService) {
         this.employeeService = employeeService;
     }
@@ -29,15 +27,14 @@ public class EmployeeController {
         EmployeeResponseDTO response =
                 employeeService.addEmployee(dto);
 
-        return new ResponseEntity<>(
-                response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     // Get All Employees
     @GetMapping
     public ResponseEntity<List<EmployeeResponseDTO>> getAllEmployees(
             @RequestParam(required = false) String name,
-            @RequestParam(required = false) Long departmentId) {
+            @RequestParam(required = false) String departmentId) {
 
         List<EmployeeResponseDTO> employees;
 
@@ -67,7 +64,7 @@ public class EmployeeController {
     // Get Employee By ID
     @GetMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> getEmployeeById(
-            @PathVariable Long id) {
+            @PathVariable String id) {
 
         return ResponseEntity.ok(
                 employeeService.getEmployeeById(id));
@@ -76,7 +73,7 @@ public class EmployeeController {
     // Update Employee
     @PutMapping("/{id}")
     public ResponseEntity<EmployeeResponseDTO> updateEmployee(
-            @PathVariable Long id,
+            @PathVariable String id,
             @Valid @RequestBody EmployeeRequestDTO dto) {
 
         EmployeeResponseDTO response =
@@ -88,7 +85,7 @@ public class EmployeeController {
     // Delete Employee
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteEmployee(
-            @PathVariable Long id) {
+            @PathVariable String id) {
 
         employeeService.deleteEmployee(id);
 

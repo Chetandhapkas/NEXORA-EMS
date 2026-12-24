@@ -1,7 +1,7 @@
+
 package com.backend.employee_management.department;
 
 import jakarta.validation.Valid;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,7 +42,7 @@ public class DepartmentController {
     // Get Department By ID
     @GetMapping("/{id}")
     public DepartmentResponseDTO getDepartmentById(
-            @PathVariable Long id) {
+            @PathVariable String id) {
 
         return departmentService.getDepartmentById(id);
     }
@@ -50,7 +50,7 @@ public class DepartmentController {
     // Update Department
     @PutMapping("/{id}")
     public DepartmentResponseDTO updateDepartment(
-            @PathVariable Long id,
+            @PathVariable String id,
             @Valid @RequestBody DepartmentDTO dto) {
 
         return departmentService.updateDepartment(id, dto);
@@ -59,7 +59,7 @@ public class DepartmentController {
     // Delete Department
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void deleteDepartment(@PathVariable Long id) {
+    public void deleteDepartment(@PathVariable String id) {
 
         departmentService.deleteDepartment(id);
     }

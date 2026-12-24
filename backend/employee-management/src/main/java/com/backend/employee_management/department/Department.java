@@ -1,3 +1,4 @@
+
 package com.backend.employee_management.department;
 
 import jakarta.persistence.*;
@@ -7,14 +8,15 @@ import jakarta.persistence.*;
 public class Department {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "department_id")
-    private Long departmentId;
+    @Column(name = "department_id", length = 20, nullable = false)
+    private String departmentId;
 
-    @Column(name = "department_name",
+    @Column(
+            name = "department_name",
             nullable = false,
             unique = true,
-            length = 100)
+            length = 100
+    )
     private String departmentName;
 
     @Column(length = 255)
@@ -24,14 +26,13 @@ public class Department {
     public Department() {
     }
 
-    
     // Getters and Setters
 
-    public Long getDepartmentId() {
+    public String getDepartmentId() {
         return departmentId;
     }
 
-    public void setDepartmentId(Long departmentId) {
+    public void setDepartmentId(String departmentId) {
         this.departmentId = departmentId;
     }
 
