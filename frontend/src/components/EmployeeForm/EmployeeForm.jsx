@@ -35,7 +35,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
     // Fetch departments from backend
     const fetchDepartments = async () => {
-
         try {
             setLoadingDepartments(true);
             setDepartmentError("");
@@ -51,11 +50,9 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             setDepartments(data);
 
         } catch (error) {
-
             setDepartmentError(
                 error.message || "Unable to load departments."
             );
-
         } finally {
             setLoadingDepartments(false);
         }
@@ -68,9 +65,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
     // Fill form when editing an employee
     useEffect(() => {
-
         if (employee) {
-
             setFormData({
                 name: employee.name || employee.fullName || "",
                 email: employee.email || "",
@@ -85,9 +80,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                     ? String(employee.joiningDate).substring(0, 10)
                     : ""
             });
-
         } else {
-
             setFormData({
                 name: "",
                 email: "",
@@ -96,16 +89,13 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                 designation: "",
                 joiningDate: ""
             });
-
         }
 
         setErrors({});
-
     }, [employee]);
 
     // Handle input changes
     const handleChange = (e) => {
-
         const { name, value } = e.target;
 
         setFormData(previous => ({
@@ -117,12 +107,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             ...previous,
             [name]: ""
         }));
-
     };
 
     // Validate form
     const validateForm = () => {
-
         const newErrors = {};
 
         if (!formData.name.trim()) {
@@ -162,7 +150,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
     // Submit employee information
     const handleSubmit = async (e) => {
-
         e.preventDefault();
 
         if (!validateForm()) {
@@ -173,7 +160,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             name: formData.name.trim(),
             email: formData.email.trim(),
             phone: formData.phone.trim(),
-            departmentId: Number(formData.departmentId),
+
+            // Department ID is a String (DEPT1, DEPT2, etc.)
+            departmentId: String(formData.departmentId),
+
             designation: formData.designation.trim(),
             joiningDate: formData.joiningDate
         };
@@ -182,7 +172,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
     };
 
     return (
-
         <div className="employee-form-container">
 
             <form onSubmit={handleSubmit}>
@@ -218,7 +207,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
                     {/* Employee Name */}
                     <div className="form-group">
-
                         <label>Full Name *</label>
 
                         <div className="input-wrapper">
@@ -239,12 +227,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.name}
                             </small>
                         )}
-
                     </div>
 
                     {/* Email */}
                     <div className="form-group">
-
                         <label>Email Address *</label>
 
                         <div className="input-wrapper">
@@ -265,12 +251,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.email}
                             </small>
                         )}
-
                     </div>
 
                     {/* Phone */}
                     <div className="form-group">
-
                         <label>Contact Number *</label>
 
                         <div className="input-wrapper">
@@ -291,12 +275,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.phone}
                             </small>
                         )}
-
                     </div>
 
                     {/* Department */}
                     <div className="form-group">
-
                         <label>Department *</label>
 
                         <div className="input-wrapper">
@@ -308,7 +290,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                                 disabled={loadingDepartments}
                             >
-
                                 <option value="">
                                     {loadingDepartments
                                         ? "Loading departments..."
@@ -323,7 +304,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                         {department.departmentName}
                                     </option>
                                 ))}
-
                             </select>
                         </div>
 
@@ -346,12 +326,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                     No departments found. Please add a department first.
                                 </small>
                             )}
-
                     </div>
 
                     {/* Designation */}
                     <div className="form-group">
-
                         <label>Designation *</label>
 
                         <div className="input-wrapper">
@@ -372,12 +350,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.designation}
                             </small>
                         )}
-
                     </div>
 
                     {/* Joining Date */}
                     <div className="form-group">
-
                         <label>Joining Date *</label>
 
                         <div className="input-wrapper">
@@ -396,7 +372,6 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.joiningDate}
                             </small>
                         )}
-
                     </div>
 
                 </div>
@@ -429,8 +404,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                             ? "Saving..."
                             : employee
                                 ? "Update Employee"
-                                : "Save Employee"
-                        }
+                                : "Save Employee"}
                     </button>
 
                 </div>
