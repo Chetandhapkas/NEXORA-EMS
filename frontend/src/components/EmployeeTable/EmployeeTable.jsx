@@ -1,4 +1,3 @@
-
 import React from "react";
 import {
     Users,
@@ -6,19 +5,17 @@ import {
     Trash2,
     Phone,
     CalendarDays,
-    Mail
+    Mail,
+    MapPin
 } from "lucide-react";
 
 import "./EmployeeTable.css";
 
 function EmployeeTable({ employees = [], onEdit, onDelete }) {
-
-    // Get employee ID
     const getEmployeeId = (employee) => {
         return employee.employeeId ?? employee.id;
     };
 
-    // Get employee name
     const getEmployeeName = (employee) => {
         return (
             employee.name ||
@@ -29,10 +26,11 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
         );
     };
 
-    // Get department name
     const getDepartment = (employee) => {
-
-        if (typeof employee.department === "object" && employee.department !== null) {
+        if (
+            typeof employee.department === "object" &&
+            employee.department !== null
+        ) {
             return employee.department.departmentName || "Not Assigned";
         }
 
@@ -43,14 +41,25 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
         );
     };
 
-    // Get phone number
     const getPhone = (employee) => {
         return employee.phone || employee.contactNumber || "Not Available";
     };
 
-    // Format joining date
-    const formatDate = (date) => {
+    const getStatus = (employee) => {
+        return String(employee.status || "Not Specified").toUpperCase();
+    };
 
+    const getWorkMode = (employee) => {
+        const mode = String(employee.workMode || "").toUpperCase();
+
+        if (mode === "REMOTE") return "Remote";
+        if (mode === "ONSITE" || mode === "ON-SITE") return "On-site";
+        if (mode === "HYBRID") return "Hybrid";
+
+        return "Not Specified";
+    };
+
+    const formatDate = (date) => {
         if (!date) return "Not Available";
 
         const formattedDate = new Date(
@@ -68,11 +77,9 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
         });
     };
 
-    // Empty state
     if (!employees || employees.length === 0) {
         return (
             <div className="employee-empty-state">
-
                 <div className="employee-empty-icon">
                     <Users size={32} />
                 </div>
@@ -83,16 +90,13 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                     No employee records are available.
                     Add an employee or change your search filters.
                 </p>
-
             </div>
         );
     }
 
     return (
         <div className="employee-table-wrapper">
-
             <table className="employee-table">
-
                 <thead>
                     <tr>
                         <th>Employee</th>
@@ -100,25 +104,23 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                         <th>Department</th>
                         <th>Designation</th>
                         <th>Joining Date</th>
+                        <th>Status</th>
+                        <th>Work Mode</th>
                         <th className="employee-actions-heading">Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
-
                     {employees.map((employee, index) => {
-
                         const id = getEmployeeId(employee);
                         const name = getEmployeeName(employee);
-                        const department = getDepartment(employee);
+                        const status = getStatus(employee);
+                        const workMode = getWorkMode(employee);
 
                         return (
                             <tr key={id ?? index}>
-
-                                {/* Employee Information */}
                                 <td>
                                     <div className="employee-name-cell">
-
                                         <div className="employee-avatar">
                                             {name.charAt(0).toUpperCase()}
                                         </div>
@@ -131,11 +133,9 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                                                 {employee.email || "No email available"}
                                             </small>
                                         </div>
-
                                     </div>
                                 </td>
 
-                                {/* Contact */}
                                 <td>
                                     <div className="employee-contact">
                                         <Phone size={15} />
@@ -143,34 +143,53 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                                     </div>
                                 </td>
 
-                                {/* Department */}
                                 <td>
                                     <span className="department-badge">
-                                        {department}
+                                        {getDepartment(employee)}
                                     </span>
                                 </td>
 
-                                {/* Designation */}
                                 <td>
                                     <span className="employee-designation">
                                         {employee.designation || "Not Assigned"}
                                     </span>
                                 </td>
 
-                                {/* Joining Date */}
                                 <td>
                                     <div className="employee-date">
                                         <CalendarDays size={15} />
-                                        <span>
-                                            {formatDate(employee.joiningDate)}
-                                        </span>
+                                        <span>{formatDate(employee.joiningDate)}</span>
                                     </div>
                                 </td>
 
-                                {/* Actions */}
+                                <td>
+                                    <span
+                                        className={`employee-status-badge ${
+                                            status === "ACTIVE"
+                                                ? "status-active"
+                                                : status === "INACTIVE"
+                                                    ? "status-inactive"
+                                                    : "status-unknown"
+                                        }`}
+                                    >
+                                        <span className="status-indicator" />
+                                        {status === "ACTIVE"
+                                            ? "Active"
+                                            : status === "INACTIVE"
+                                                ? "Inactive"
+                                                : status}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span className="employee-workmode-badge">
+                                        <MapPin size={13} />
+                                        {workMode}
+                                    </span>
+                                </td>
+
                                 <td>
                                     <div className="employee-table-actions">
-
                                         <button
                                             type="button"
                                             className="employee-edit-btn"
@@ -193,18 +212,13 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                                             <Trash2 size={15} />
                                             <span>Delete</span>
                                         </button>
-
                                     </div>
                                 </td>
-
                             </tr>
                         );
                     })}
-
                 </tbody>
-
             </table>
-
         </div>
     );
 }

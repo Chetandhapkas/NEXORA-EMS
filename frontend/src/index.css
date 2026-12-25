@@ -1,46 +1,25 @@
 
-/* =========================================
-   NEXORA EMS - OCEAN BLUE THEME
-   Global Theme Variables
-========================================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
 
 :root {
-    /* Main Background Colors */
-    --main-bg: #F5F7FA;
-    --card-bg: #FFFFFF;
-    --section-bg: #FFFFFF;
+    font-family: 'DM Sans', sans-serif;
+    color: #172b4d;
+    background: #f4f7fb;
 
-    /* Primary Ocean Blue Colors */
-    --primary-blue: #007ACC;
-    --sky-blue: #00AEEF;
-    --deep-blue: #0B3C5D;
-    --ocean-blue: #064B7A;
-    --navy-blue: #003B63;
-
-    /* Text Colors */
-    --text-primary: #0B3C5D;
-    --text-secondary: #456B91;
-    --text-muted: #647C95;
-
-    /* Borders */
-    --border-color: #DCEAF7;
-    --divider-color: #E6E8EB;
-
-    /* Light Blue Backgrounds */
-    --light-blue: #DCEEFF;
-    --ice-blue: #D6F1FF;
-    --pale-blue: #EAF6FF;
-    --alternate-row: #F8FBFE;
-
-    /* Sidebar */
-    --sidebar-bg: #003B63;
-    --sidebar-profile-bg: #064B7A;
-    --sidebar-active: #007ACC;
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --navy: #14213d;
+    --text: #172b4d;
+    --muted: #718096;
+    --surface: #ffffff;
+    --page-bg: #f4f7fb;
+    --border: #e7edf5;
+    --success: #15966b;
+    --warning: #e59a25;
+    --danger: #dc5555;
+    --radius: 16px;
+    --shadow: 0 8px 28px rgba(25, 45, 80, 0.06);
 }
-
-/* =========================================
-   GLOBAL RESET
-========================================= */
 
 * {
     margin: 0;
@@ -49,16 +28,46 @@
 }
 
 html {
+    min-width: 320px;
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: var(--main-bg);
-    color: var(--text-primary);
+    min-width: 320px;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+a {
+    color: inherit;
 }
 
 #root {
     min-height: 100vh;
     width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: 'Manrope', sans-serif;
 }

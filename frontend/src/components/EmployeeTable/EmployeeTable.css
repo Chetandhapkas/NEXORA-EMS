@@ -1,27 +1,18 @@
-
-/* =================================
-   EMPLOYEE TABLE WRAPPER
-================================= */
-
 .employee-table-wrapper {
     width: 100%;
     overflow-x: auto;
     background: #ffffff;
-    border: 1px solid #e8edf5;
-    border-radius: 12px;
-    box-shadow: 0 3px 15px rgba(30, 55, 90, 0.04);
+    border: 1px solid #e5ebf3;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(30, 55, 90, 0.045);
 }
 
 .employee-table {
     width: 100%;
-    min-width: 900px;
+    min-width: 1120px;
     border-collapse: collapse;
     text-align: left;
 }
-
-/* =================================
-   TABLE HEADER
-================================= */
 
 .employee-table thead {
     background: #f5f8fd;
@@ -30,10 +21,10 @@
 .employee-table th {
     padding: 17px 15px;
     color: #64748b;
-    font-size: 11px;
-    font-weight: 750;
+    font-size: 10px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.55px;
+    letter-spacing: 0.65px;
     white-space: nowrap;
     border-bottom: 1px solid #e9eef6;
 }
@@ -41,10 +32,6 @@
 .employee-actions-heading {
     text-align: center;
 }
-
-/* =================================
-   TABLE BODY
-================================= */
 
 .employee-table td {
     padding: 16px 15px;
@@ -67,9 +54,7 @@
     border-bottom: none;
 }
 
-/* =================================
-   EMPLOYEE INFORMATION
-================================= */
+/* Employee details */
 
 .employee-name-cell {
     display: flex;
@@ -84,18 +69,18 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    border-radius: 11px;
+    border-radius: 12px;
     background: linear-gradient(135deg, #e8efff, #dce7ff);
     color: #365fbd;
     font-size: 15px;
-    font-weight: 750;
+    font-weight: 800;
 }
 
 .employee-details strong {
     display: block;
     color: #263449;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 750;
     margin-bottom: 5px;
 }
 
@@ -112,9 +97,7 @@
     color: #8b9bb4;
 }
 
-/* =================================
-   CONTACT AND DATE
-================================= */
+/* Contact and date */
 
 .employee-contact,
 .employee-date {
@@ -130,9 +113,7 @@
     flex-shrink: 0;
 }
 
-/* =================================
-   DEPARTMENT
-================================= */
+/* Department */
 
 .department-badge {
     display: inline-flex;
@@ -142,12 +123,10 @@
     background: #edf3ff;
     color: #4268b5;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 750;
 }
 
-/* =================================
-   DESIGNATION
-================================= */
+/* Designation */
 
 .employee-designation {
     color: #475569;
@@ -155,18 +134,77 @@
     font-weight: 550;
 }
 
-/* =================================
-   ACTION BUTTONS
-================================= */
+/* Status badges */
+
+.employee-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.status-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.status-active {
+    color: #12805c;
+    background: #e8f7f0;
+}
+
+.status-active .status-indicator {
+    background: #16a078;
+}
+
+.status-inactive {
+    color: #b34d4d;
+    background: #fff0f0;
+}
+
+.status-inactive .status-indicator {
+    background: #dc5555;
+}
+
+.status-unknown {
+    color: #68778c;
+    background: #eef1f5;
+}
+
+.status-unknown .status-indicator {
+    background: #8995a8;
+}
+
+/* Work mode */
+
+.employee-workmode-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #f0edff;
+    color: #6b58b5;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.employee-workmode-badge svg {
+    flex-shrink: 0;
+}
+
+/* Action buttons */
 
 .employee-table-actions {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 9px;
+    gap: 8px;
 }
-
-/* Common button styling */
 
 .employee-edit-btn,
 .employee-delete-btn {
@@ -174,18 +212,15 @@
     justify-content: center;
     align-items: center;
     gap: 6px;
-    min-width: 75px;
-    padding: 8px 11px;
-    border-radius: 7px;
+    min-width: 72px;
+    padding: 8px 10px;
+    border-radius: 8px;
     font-family: inherit;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 750;
     cursor: pointer;
     transition: all 0.2s ease;
-    outline: none;
 }
-
-/* Edit button */
 
 .employee-edit-btn {
     color: #3566c5;
@@ -197,15 +232,8 @@
     color: #ffffff;
     background: #3566c5;
     border-color: #3566c5;
-    box-shadow: 0 3px 8px rgba(53, 102, 197, 0.18);
     transform: translateY(-1px);
 }
-
-.employee-edit-btn:active {
-    transform: translateY(0);
-}
-
-/* Delete button */
 
 .employee-delete-btn {
     color: #dc5050;
@@ -217,12 +245,7 @@
     color: #ffffff;
     background: #dc5050;
     border-color: #dc5050;
-    box-shadow: 0 3px 8px rgba(220, 80, 80, 0.18);
     transform: translateY(-1px);
-}
-
-.employee-delete-btn:active {
-    transform: translateY(0);
 }
 
 .employee-delete-btn:disabled {
@@ -230,17 +253,13 @@
     cursor: not-allowed;
 }
 
-/* Keyboard focus */
-
 .employee-edit-btn:focus-visible,
 .employee-delete-btn:focus-visible {
     outline: 3px solid #a9c5ff;
     outline-offset: 2px;
 }
 
-/* =================================
-   EMPTY STATE
-================================= */
+/* Empty state */
 
 .employee-empty-state {
     display: flex;
@@ -270,7 +289,7 @@
 .employee-empty-state h3 {
     color: #263449;
     font-size: 17px;
-    font-weight: 700;
+    font-weight: 750;
     margin: 0 0 9px;
 }
 
@@ -282,14 +301,9 @@
     margin: 0;
 }
 
-/* =================================
-   RESPONSIVE DESIGN
-================================= */
-
 @media (max-width: 768px) {
-
     .employee-table {
-        min-width: 900px;
+        min-width: 1120px;
     }
 
     .employee-table th {
@@ -299,11 +313,9 @@
     .employee-table td {
         padding: 13px 12px;
     }
-
 }
 
 @media (max-width: 480px) {
-
     .employee-table-wrapper {
         border-radius: 9px;
     }
@@ -315,76 +327,6 @@
     .employee-edit-btn,
     .employee-delete-btn {
         padding: 8px 9px;
-        min-width: 68px;
+        min-width: 65px;
     }
-
-}
-
-/* =========================================
-   OCEAN BLUE THEME - EMPLOYEE TABLE
-========================================= */
-
-.employee-table {
-    background: #FFFFFF;
-    border-color: #E6E8EB;
-}
-
-.employee-table th {
-    background: #DCEEFF;
-    color: #0B3C5D;
-}
-
-.employee-table td {
-    color: #0B3C5D;
-    border-bottom: 1px solid #E6E8EB;
-}
-
-.employee-table tbody tr {
-    background: #FFFFFF;
-}
-
-.employee-table tbody tr:nth-child(even) {
-    background: #F8FBFE;
-}
-
-.employee-table tbody tr:hover {
-    background: #EAF6FF;
-}
-
-/* Employee Avatar */
-
-.employee-avatar {
-    background: #DCEEFF;
-    color: #007ACC;
-}
-
-/* Employee Details */
-
-.employee-details strong {
-    color: #0B3C5D;
-}
-
-.employee-details small {
-    color: #456B91;
-}
-
-/* Employee Action Buttons */
-
-.employee-edit-btn:hover {
-    background: #D6EEFF;
-    color: #007ACC;
-}
-
-.employee-delete-btn:hover:not(:disabled) {
-    opacity: 0.9;
-}
-
-/* Empty State */
-
-.employee-empty-state h3 {
-    color: #0B3C5D;
-}
-
-.employee-empty-state p {
-    color: #647C95;
 }

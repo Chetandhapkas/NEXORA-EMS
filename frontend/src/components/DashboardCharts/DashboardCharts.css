@@ -1,0 +1,139 @@
+.dashboard-charts-section {
+    width: 100%;
+    margin: 0 0 30px;
+}
+
+.dashboard-charts-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.dashboard-chart-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #3978d5;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.dashboard-charts-heading h2 {
+    margin: 0 0 6px;
+    color: #203653;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.dashboard-charts-heading p {
+    margin: 0;
+    color: #8291a4;
+    font-size: 12px;
+}
+
+.dashboard-charts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-chart-card {
+    min-width: 0;
+    padding: 21px;
+    background: #ffffff;
+    border: 1px solid #e1eaf5;
+    border-radius: 14px;
+    box-shadow: 0 4px 16px rgba(40, 73, 112, 0.045);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-chart-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(40, 73, 112, 0.08);
+}
+
+.dashboard-chart-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.dashboard-chart-card-heading h3 {
+    margin: 0 0 6px;
+    color: #294363;
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.dashboard-chart-card-heading p {
+    margin: 0;
+    color: #8997a9;
+    font-size: 11px;
+}
+
+.dashboard-chart-area {
+    width: 100%;
+    height: 250px;
+    min-width: 0;
+}
+
+.dashboard-chart-empty {
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.dashboard-chart-empty-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 12px;
+    border-radius: 13px;
+    background: #edf4ff;
+}
+
+.chart-empty-dot {
+    width: 13px;
+    height: 13px;
+    display: block;
+    border: 3px solid #3978d5;
+    border-radius: 50%;
+}
+
+.dashboard-chart-empty strong {
+    color: #40536c;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.dashboard-chart-empty p {
+    max-width: 250px;
+    margin: 0;
+    color: #8997a9;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@media (max-width: 900px) {
+    .dashboard-charts-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-chart-card {
+        padding: 15px;
+    }
+
+    .dashboard-charts-heading h2 {
+        font-size: 18px;
+    }
+}

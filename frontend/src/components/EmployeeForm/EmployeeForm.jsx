@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
@@ -9,61 +8,73 @@ import {
     Mail,
     Phone,
     Briefcase,
-    Calendar
+    Calendar,
+    Activity,
+    MapPin
 } from "lucide-react";
 
 import { apiRequest } from "../../services/api";
 
 import "./EmployeeForm.css";
 
-function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
+const initialFormData = {
+    name: "",
+    email: "",
+    phone: "",
+    departmentId: "",
+    designation: "",
+    joiningDate: "",
+    status: "ACTIVE",
+    workMode: "ONSITE"
+};
 
+function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
     const [departments, setDepartments] = useState([]);
     const [loadingDepartments, setLoadingDepartments] = useState(false);
     const [departmentError, setDepartmentError] = useState("");
-
-    const [formData, setFormData] = useState({
-        name: "",
-        email: "",
-        phone: "",
-        departmentId: "",
-        designation: "",
-        joiningDate: ""
-    });
-
+    const [formData, setFormData] = useState(initialFormData);
     const [errors, setErrors] = useState({});
 
-    // Fetch departments from backend
-    const fetchDepartments = async () => {
-        try {
-            setLoadingDepartments(true);
-            setDepartmentError("");
-
-            const response = await apiRequest("/departments");
-
-            const data = response?.data ?? response;
-
-            if (!Array.isArray(data)) {
-                throw new Error("Invalid department data received.");
-            }
-
-            setDepartments(data);
-
-        } catch (error) {
-            setDepartmentError(
-                error.message || "Unable to load departments."
-            );
-        } finally {
-            setLoadingDepartments(false);
-        }
-    };
-
-    // Load departments when form opens
+    // Load departments from the existing backend endpoint.
     useEffect(() => {
+        let isMounted = true;
+
+        const fetchDepartments = async () => {
+            try {
+                setLoadingDepartments(true);
+                setDepartmentError("");
+
+                const response = await apiRequest("/departments");
+                const data = response?.data ?? response;
+
+                if (!Array.isArray(data)) {
+                    throw new Error("Invalid department data received.");
+                }
+
+                if (isMounted) {
+                    setDepartments(data);
+                }
+            } catch (error) {
+                if (isMounted) {
+                    setDepartmentError(
+                        error.message || "Unable to load departments."
+                    );
+                }
+            } finally {
+                if (isMounted) {
+                    setLoadingDepartments(false);
+                }
+            }
+        };
+
         fetchDepartments();
+
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
-    // Fill form when editing an employee
+    // Fill the form when editing, or reset it when adding.
     useEffect(() => {
         if (employee) {
             setFormData({
@@ -78,38 +89,31 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                 designation: employee.designation || "",
                 joiningDate: employee.joiningDate
                     ? String(employee.joiningDate).substring(0, 10)
-                    : ""
+                    : "",
+                status: String(employee.status || "ACTIVE").toUpperCase(),
+                workMode: String(employee.workMode || "ONSITE").toUpperCase()
             });
         } else {
-            setFormData({
-                name: "",
-                email: "",
-                phone: "",
-                departmentId: "",
-                designation: "",
-                joiningDate: ""
-            });
+            setFormData({ ...initialFormData });
         }
 
         setErrors({});
     }, [employee]);
 
-    // Handle input changes
-    const handleChange = (e) => {
-        const { name, value } = e.target;
+    const handleChange = (event) => {
+        const { name, value } = event.target;
 
-        setFormData(previous => ({
+        setFormData((previous) => ({
             ...previous,
             [name]: value
         }));
 
-        setErrors(previous => ({
+        setErrors((previous) => ({
             ...previous,
             [name]: ""
         }));
     };
 
-    // Validate form
     const validateForm = () => {
         const newErrors = {};
 
@@ -143,14 +147,20 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             newErrors.joiningDate = "Joining date is required.";
         }
 
-        setErrors(newErrors);
+        if (!formData.status) {
+            newErrors.status = "Please select employment status.";
+        }
 
+        if (!formData.workMode) {
+            newErrors.workMode = "Please select work mode.";
+        }
+
+        setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
 
-    // Submit employee information
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+    const handleSubmit = async (event) => {
+        event.preventDefault();
 
         if (!validateForm()) {
             return;
@@ -160,12 +170,11 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             name: formData.name.trim(),
             email: formData.email.trim(),
             phone: formData.phone.trim(),
-
-            // Department ID is a String (DEPT1, DEPT2, etc.)
-            departmentId: String(formData.departmentId),
-
+            departmentId: Number(formData.departmentId),
             designation: formData.designation.trim(),
-            joiningDate: formData.joiningDate
+            joiningDate: formData.joiningDate,
+            status: formData.status,
+            workMode: formData.workMode
         };
 
         await onSubmit(employeeData);
@@ -173,12 +182,8 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
     return (
         <div className="employee-form-container">
-
             <form onSubmit={handleSubmit}>
-
-                {/* Form heading */}
                 <div className="employee-form-heading">
-
                     <div className="form-heading-icon">
                         <UserPlus size={23} />
                     </div>
@@ -194,25 +199,23 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                             Fill in the details to manage employee records.
                         </p>
                     </div>
-
                 </div>
 
-                {/* Personal Information */}
                 <div className="form-section-title">
                     <User size={17} />
                     Personal Information
                 </div>
 
                 <div className="employee-form-grid">
-
-                    {/* Employee Name */}
+                    {/* Full name */}
                     <div className="form-group">
-                        <label>Full Name *</label>
+                        <label htmlFor="employee-name">Full Name *</label>
 
                         <div className="input-wrapper">
                             <User size={17} />
 
                             <input
+                                id="employee-name"
                                 type="text"
                                 name="name"
                                 placeholder="Enter employee full name"
@@ -223,20 +226,19 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                         </div>
 
                         {errors.name && (
-                            <small className="form-error">
-                                {errors.name}
-                            </small>
+                            <small className="form-error">{errors.name}</small>
                         )}
                     </div>
 
                     {/* Email */}
                     <div className="form-group">
-                        <label>Email Address *</label>
+                        <label htmlFor="employee-email">Email Address *</label>
 
                         <div className="input-wrapper">
                             <Mail size={17} />
 
                             <input
+                                id="employee-email"
                                 type="email"
                                 name="email"
                                 placeholder="employee@gmail.com"
@@ -247,20 +249,19 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                         </div>
 
                         {errors.email && (
-                            <small className="form-error">
-                                {errors.email}
-                            </small>
+                            <small className="form-error">{errors.email}</small>
                         )}
                     </div>
 
                     {/* Phone */}
                     <div className="form-group">
-                        <label>Contact Number *</label>
+                        <label htmlFor="employee-phone">Contact Number *</label>
 
                         <div className="input-wrapper">
                             <Phone size={17} />
 
                             <input
+                                id="employee-phone"
                                 type="tel"
                                 name="phone"
                                 placeholder="Enter 10-digit mobile number"
@@ -271,20 +272,19 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                         </div>
 
                         {errors.phone && (
-                            <small className="form-error">
-                                {errors.phone}
-                            </small>
+                            <small className="form-error">{errors.phone}</small>
                         )}
                     </div>
 
                     {/* Department */}
                     <div className="form-group">
-                        <label>Department *</label>
+                        <label htmlFor="employee-department">Department *</label>
 
                         <div className="input-wrapper">
                             <Briefcase size={17} />
 
                             <select
+                                id="employee-department"
                                 name="departmentId"
                                 value={formData.departmentId}
                                 onChange={handleChange}
@@ -296,7 +296,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                         : "Select Department"}
                                 </option>
 
-                                {departments.map(department => (
+                                {departments.map((department) => (
                                     <option
                                         key={department.departmentId}
                                         value={department.departmentId}
@@ -330,12 +330,13 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
                     {/* Designation */}
                     <div className="form-group">
-                        <label>Designation *</label>
+                        <label htmlFor="employee-designation">Designation *</label>
 
                         <div className="input-wrapper">
                             <Briefcase size={17} />
 
                             <input
+                                id="employee-designation"
                                 type="text"
                                 name="designation"
                                 placeholder="e.g. Java Developer"
@@ -352,14 +353,15 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                         )}
                     </div>
 
-                    {/* Joining Date */}
+                    {/* Joining date */}
                     <div className="form-group">
-                        <label>Joining Date *</label>
+                        <label htmlFor="employee-joining-date">Joining Date *</label>
 
                         <div className="input-wrapper">
                             <Calendar size={17} />
 
                             <input
+                                id="employee-joining-date"
                                 type="date"
                                 name="joiningDate"
                                 value={formData.joiningDate}
@@ -374,11 +376,57 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                         )}
                     </div>
 
+                    {/* Employment status */}
+                    <div className="form-group">
+                        <label htmlFor="employee-status">Employment Status *</label>
+
+                        <div className="input-wrapper">
+                            <Activity size={17} />
+
+                            <select
+                                id="employee-status"
+                                name="status"
+                                value={formData.status}
+                                onChange={handleChange}
+                            >
+                                <option value="ACTIVE">Active</option>
+                                <option value="INACTIVE">Inactive</option>
+                            </select>
+                        </div>
+
+                        {errors.status && (
+                            <small className="form-error">{errors.status}</small>
+                        )}
+                    </div>
+
+                    {/* Work mode */}
+                    <div className="form-group">
+                        <label htmlFor="employee-work-mode">Work Mode *</label>
+
+                        <div className="input-wrapper">
+                            <MapPin size={17} />
+
+                            <select
+                                id="employee-work-mode"
+                                name="workMode"
+                                value={formData.workMode}
+                                onChange={handleChange}
+                            >
+                                <option value="ONSITE">On-site</option>
+                                <option value="REMOTE">Remote</option>
+                                <option value="HYBRID">Hybrid</option>
+                            </select>
+                        </div>
+
+                        {errors.workMode && (
+                            <small className="form-error">
+                                {errors.workMode}
+                            </small>
+                        )}
+                    </div>
                 </div>
 
-                {/* Form buttons */}
                 <div className="employee-form-actions">
-
                     <button
                         type="button"
                         className="cancel-form-btn"
@@ -406,11 +454,8 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 ? "Update Employee"
                                 : "Save Employee"}
                     </button>
-
                 </div>
-
             </form>
-
         </div>
     );
 }
