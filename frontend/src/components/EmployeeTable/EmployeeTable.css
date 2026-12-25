@@ -319,3 +319,72 @@
     }
 
 }
+
+/* =========================================
+   OCEAN BLUE THEME - EMPLOYEE TABLE
+========================================= */
+
+.employee-table {
+    background: #FFFFFF;
+    border-color: #E6E8EB;
+}
+
+.employee-table th {
+    background: #DCEEFF;
+    color: #0B3C5D;
+}
+
+.employee-table td {
+    color: #0B3C5D;
+    border-bottom: 1px solid #E6E8EB;
+}
+
+.employee-table tbody tr {
+    background: #FFFFFF;
+}
+
+.employee-table tbody tr:nth-child(even) {
+    background: #F8FBFE;
+}
+
+.employee-table tbody tr:hover {
+    background: #EAF6FF;
+}
+
+/* Employee Avatar */
+
+.employee-avatar {
+    background: #DCEEFF;
+    color: #007ACC;
+}
+
+/* Employee Details */
+
+.employee-details strong {
+    color: #0B3C5D;
+}
+
+.employee-details small {
+    color: #456B91;
+}
+
+/* Employee Action Buttons */
+
+.employee-edit-btn:hover {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+.employee-delete-btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+/* Empty State */
+
+.employee-empty-state h3 {
+    color: #0B3C5D;
+}
+
+.employee-empty-state p {
+    color: #647C95;
+}

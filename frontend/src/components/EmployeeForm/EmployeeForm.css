@@ -197,3 +197,68 @@
     }
 
 }
+
+/* =========================================
+   OCEAN BLUE THEME - EMPLOYEE FORM
+========================================= */
+
+.employee-form-container {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+    border-radius: 12px;
+}
+
+.employee-form-heading h3 {
+    color: #0B3C5D;
+}
+
+.employee-form-heading p {
+    color: #456B91;
+}
+
+.form-heading-icon {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+/* Form Labels */
+
+.form-group label {
+    color: #0B3C5D;
+}
+
+/* Input Fields */
+
+.input-wrapper input,
+.input-wrapper select {
+    background: #FFFFFF;
+    color: #0B3C5D;
+    border: 1px solid #DCEAF7;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: #007ACC;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
+}
+
+/* Form Buttons */
+
+.save-employee-btn {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.save-employee-btn:hover {
+    background: #00AEEF;
+}
+
+.cancel-form-btn {
+    background: #EAF6FF;
+    color: #007ACC;
+    border: 1px solid #DCEAF7;
+}
+
+.cancel-form-btn:hover {
+    background: #D6EEFF;
+}

@@ -598,3 +598,149 @@
     }
 
 }
+
+/* =========================================
+   OCEAN BLUE THEME - DEPARTMENTS
+========================================= */
+
+.department-header,
+.department-content,
+.department-modal {
+    background: #FFFFFF;
+}
+
+.department-header h1 {
+    color: #0B3C5D;
+}
+
+.department-header p {
+    color: #456B91;
+}
+
+.department-heading-label {
+    color: #007ACC;
+}
+
+/* Add Department Button */
+
+.add-department-btn {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.add-department-btn:hover {
+    background: #00AEEF;
+}
+
+/* Summary Cards */
+
+.department-summary {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+.department-summary-icon {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+.department-summary p {
+    color: #456B91;
+}
+
+.department-summary h2 {
+    color: #0B3C5D;
+}
+
+/* Department Table */
+
+.department-table {
+    background: #FFFFFF;
+}
+
+.department-table th {
+    background: #DCEEFF;
+    color: #0B3C5D;
+}
+
+.department-table td {
+    color: #0B3C5D;
+    border-bottom: 1px solid #E6E8EB;
+}
+
+.department-table tbody tr {
+    background: #FFFFFF;
+}
+
+.department-table tbody tr:nth-child(even) {
+    background: #F8FBFE;
+}
+
+.department-table tbody tr:hover {
+    background: #EAF6FF;
+}
+
+/* Department ID and Icons */
+
+.department-id {
+    background: #D6F1FF;
+    color: #007ACC;
+}
+
+.department-row-icon {
+    background: #DCEEFF;
+    color: #007ACC;
+}
+
+.department-description {
+    color: #456B91;
+}
+
+/* Search */
+
+.department-search input {
+    color: #0B3C5D;
+    background: #FFFFFF;
+}
+
+.department-search:focus-within {
+    border-color: #007ACC;
+}
+
+/* Modal */
+
+.department-modal-heading,
+.department-modal-header h2 {
+    color: #0B3C5D;
+}
+
+.department-modal-header p {
+    color: #456B91;
+}
+
+.department-modal form input,
+.department-modal form textarea {
+    border-color: #DCEAF7;
+    color: #0B3C5D;
+}
+
+.department-modal form input:focus,
+.department-modal form textarea:focus {
+    border-color: #007ACC;
+}
+
+/* Modal Buttons */
+
+.department-save-btn {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.department-save-btn:hover:not(:disabled) {
+    background: #00AEEF;
+}
+
+.department-cancel-btn {
+    background: #EAF6FF;
+    color: #007ACC;
+}

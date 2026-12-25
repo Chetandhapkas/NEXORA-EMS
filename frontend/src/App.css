@@ -1,9 +1,13 @@
 
+/* =========================================
+   MAIN APPLICATION LAYOUT
+========================================= */
+
 .app-layout {
     display: flex;
     min-height: 100vh;
     width: 100%;
-    background: #f0f5fc;
+    background: var(--main-bg);
 }
 
 .app-main {
@@ -13,9 +17,15 @@
     padding: 25px;
     box-sizing: border-box;
     overflow-x: auto;
+    background: var(--main-bg);
 }
 
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
 @media (max-width: 768px) {
+
     .app-layout {
         flex-direction: column;
     }
@@ -24,4 +34,5 @@
         width: 100%;
         padding: 15px;
     }
+
 }

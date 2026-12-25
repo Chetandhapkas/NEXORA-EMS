@@ -1,11 +1,61 @@
+
+/* =========================================
+   NEXORA EMS - OCEAN BLUE THEME
+   Global Theme Variables
+========================================= */
+
+:root {
+    /* Main Background Colors */
+    --main-bg: #F5F7FA;
+    --card-bg: #FFFFFF;
+    --section-bg: #FFFFFF;
+
+    /* Primary Ocean Blue Colors */
+    --primary-blue: #007ACC;
+    --sky-blue: #00AEEF;
+    --deep-blue: #0B3C5D;
+    --ocean-blue: #064B7A;
+    --navy-blue: #003B63;
+
+    /* Text Colors */
+    --text-primary: #0B3C5D;
+    --text-secondary: #456B91;
+    --text-muted: #647C95;
+
+    /* Borders */
+    --border-color: #DCEAF7;
+    --divider-color: #E6E8EB;
+
+    /* Light Blue Backgrounds */
+    --light-blue: #DCEEFF;
+    --ice-blue: #D6F1FF;
+    --pale-blue: #EAF6FF;
+    --alternate-row: #F8FBFE;
+
+    /* Sidebar */
+    --sidebar-bg: #003B63;
+    --sidebar-profile-bg: #064B7A;
+    --sidebar-active: #007ACC;
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: Arial, sans-serif;
+    background: var(--main-bg);
+    color: var(--text-primary);
 }
 
 #root {

@@ -466,3 +466,204 @@
     }
 
 }
+
+/* =========================================
+   OCEAN BLUE THEME - DASHBOARD OVERRIDES
+========================================= */
+
+/* Dashboard Background */
+
+.dashboard-page {
+    background: #F5F7FA;
+    color: #0B3C5D;
+}
+
+/* Dashboard Heading */
+
+.dashboard-subtitle {
+    color: #007ACC;
+}
+
+.dashboard-heading h1 {
+    color: #0B3C5D;
+}
+
+.dashboard-heading p {
+    color: #456B91;
+}
+
+/* Add Employee Button */
+
+.dashboard-add-btn {
+    background: #007ACC;
+    color: #FFFFFF;
+    box-shadow: 0 3px 10px rgba(0, 122, 204, 0.18);
+}
+
+.dashboard-add-btn:hover {
+    background: #00AEEF;
+}
+
+.dashboard-add-btn svg {
+    color: #FFFFFF;
+}
+
+/* Statistics Cards */
+
+.dashboard-stat-card {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+.dashboard-stat-card::after {
+    background: #D9EEFC;
+}
+
+.dashboard-stat-icon.blue {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+.dashboard-stat-icon.green {
+    background: #C9F7F7;
+    color: #007ACC;
+}
+
+.dashboard-stat-icon.purple {
+    background: #E1E4FF;
+    color: #1E3A8A;
+}
+
+.stat-label {
+    color: #456B91;
+}
+
+.dashboard-stat-card h2 {
+    color: #0B3C5D;
+}
+
+.dashboard-stat-card p {
+    color: #647C95;
+}
+
+/* Recent Employees Section */
+
+.dashboard-employee-section {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+.dashboard-section-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEAF7;
+}
+
+.dashboard-section-tag {
+    color: #007ACC;
+}
+
+.dashboard-section-header h2 {
+    color: #0B3C5D;
+}
+
+.dashboard-section-header p {
+    color: #456B91;
+}
+
+/* View All Button */
+
+.dashboard-view-all {
+    background: #EAF6FF;
+    border: 1px solid #00AEEF;
+    color: #007ACC;
+}
+
+.dashboard-view-all:hover {
+    background: #D6EEFF;
+}
+
+.dashboard-view-all svg {
+    color: #007ACC;
+}
+
+/* Dashboard Employee Table */
+
+.dashboard-table thead {
+    background: #DCEEFF;
+}
+
+.dashboard-table th {
+    color: #0B3C5D;
+    border-bottom: 1px solid #DCEAF7;
+}
+
+.dashboard-table td {
+    color: #0B3C5D;
+    border-bottom: 1px solid #E6E8EB;
+}
+
+.dashboard-table tbody tr {
+    background: #FFFFFF;
+}
+
+.dashboard-table tbody tr:nth-child(even) {
+    background: #F8FBFE;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #EAF6FF;
+}
+
+/* Employee ID */
+
+.dashboard-employee-id {
+    background: #D6F1FF;
+    color: #007ACC;
+}
+
+/* Employee Avatar */
+
+.dashboard-avatar {
+    background: #DCEEFF;
+    color: #007ACC;
+}
+
+/* Employee Name and Email */
+
+.dashboard-employee-name strong {
+    color: #0B3C5D;
+}
+
+.dashboard-employee-name small {
+    color: #456B91;
+}
+
+/* Department and Designation */
+
+.dashboard-table td:nth-child(3),
+.dashboard-table td:nth-child(4) {
+    color: #0B3C5D;
+}
+
+/* Status */
+
+.dashboard-status-active,
+.dashboard-status-other {
+    background: #E6E8EB;
+    color: #0B3C5D;
+}
+
+/* Table Footer */
+
+.dashboard-table-footer {
+    background: #FFFFFF;
+    border-top: 1px solid #E6E8EB;
+    color: #647C95;
+}
+
+/* Dashboard Error */
+
+.dashboard-error {
+    background: #FFF2F0;
+    border-color: #F0D0CA;
+}

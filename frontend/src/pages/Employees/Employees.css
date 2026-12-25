@@ -430,3 +430,82 @@
     }
 
 }
+
+/* =========================================
+   OCEAN BLUE THEME - EMPLOYEES PAGE
+========================================= */
+
+.employees-page {
+    background: #F5F7FA;
+    color: #0B3C5D;
+}
+
+.page-heading h1 {
+    color: #0B3C5D;
+}
+
+.page-eyebrow {
+    color: #007ACC;
+}
+
+.page-subtitle {
+    color: #456B91;
+}
+
+/* Primary Buttons */
+
+.btn-primary {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.btn-primary:hover {
+    background: #00AEEF;
+}
+
+/* Employee Cards and Sections */
+
+.employees-page .employee-card,
+.employees-page .employee-section,
+.employees-page .table-container,
+.employees-page .form-container {
+    background: #FFFFFF;
+    border-color: #DCEAF7;
+}
+
+/* Employee Table */
+
+.employees-page table thead {
+    background: #DCEEFF;
+}
+
+.employees-page table th {
+    color: #0B3C5D;
+}
+
+.employees-page table td {
+    color: #0B3C5D;
+    border-bottom-color: #E6E8EB;
+}
+
+.employees-page table tbody tr:nth-child(even) {
+    background: #F8FBFE;
+}
+
+/* Inputs */
+
+.employees-page input,
+.employees-page select,
+.employees-page textarea {
+    border-color: #DCEAF7;
+    color: #0B3C5D;
+    background: #FFFFFF;
+}
+
+.employees-page input:focus,
+.employees-page select:focus,
+.employees-page textarea:focus {
+    border-color: #007ACC;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
+}
+

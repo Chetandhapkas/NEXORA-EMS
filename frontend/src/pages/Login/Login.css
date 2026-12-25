@@ -257,3 +257,95 @@
         font-size: 10px;
     }
 }
+
+/* =========================================
+   OCEAN BLUE THEME - LOGIN PAGE
+========================================= */
+
+.login-container {
+    background: linear-gradient(
+        135deg,
+        #F5F7FA,
+        #DCEEFF,
+        #EAF6FF
+    );
+}
+
+.login-card {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+/* Login Header */
+
+.login-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid #DCEAF7;
+}
+
+.brand-logo {
+    background: linear-gradient(
+        135deg,
+        #003B63,
+        #007ACC,
+        #00AEEF
+    );
+}
+
+.login-header h1 {
+    color: #0B3C5D;
+}
+
+.login-header h1 span {
+    color: #007ACC;
+}
+
+.brand-description {
+    color: #456B91;
+}
+
+/* Login Content */
+
+.login-content h2 {
+    color: #0B3C5D;
+}
+
+.login-subtitle {
+    color: #456B91;
+}
+
+/* Login Form */
+
+.form-group label {
+    color: #0B3C5D;
+}
+
+.form-group input {
+    background: #F8FBFE;
+    border-color: #DCEAF7;
+    color: #0B3C5D;
+}
+
+.form-group input:focus {
+    border-color: #007ACC;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
+}
+
+/* Login Button */
+
+.login-button {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.login-button:hover {
+    background: #00AEEF;
+}
+
+/* Footer */
+
+.login-footer {
+    background: #F8FBFE;
+    border-top: 1px solid #DCEAF7;
+    color: #456B91;
+}

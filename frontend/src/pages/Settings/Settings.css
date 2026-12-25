@@ -332,3 +332,87 @@
         width: 100%;
     }
 }
+
+/* =========================================
+   OCEAN BLUE THEME - SETTINGS
+========================================= */
+
+.settings-page {
+    background: #F5F7FA;
+    color: #0B3C5D;
+}
+
+.settings-header {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+.settings-header h1 {
+    color: #0B3C5D;
+}
+
+.settings-header p {
+    color: #456B91;
+}
+
+.settings-header-icon {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+/* Settings Cards */
+
+.settings-card {
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
+}
+
+/* Card Headings */
+
+.settings-card-header h2 {
+    color: #0B3C5D;
+}
+
+.settings-card-header p {
+    color: #456B91;
+}
+
+/* Settings Icons */
+
+.profile-icon {
+    background: #D6EEFF;
+    color: #007ACC;
+}
+
+.password-icon {
+    background: #C9F7F7;
+    color: #007ACC;
+}
+
+/* Form Fields */
+
+.settings-field label {
+    color: #0B3C5D;
+}
+
+.settings-field input {
+    background: #FFFFFF;
+    border-color: #DCEAF7;
+    color: #0B3C5D;
+}
+
+.settings-field input:focus {
+    border-color: #007ACC;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
+}
+
+/* Save Button */
+
+.settings-save-btn {
+    background: #007ACC;
+    color: #FFFFFF;
+}
+
+.settings-save-btn:hover:not(:disabled) {
+    background: #00AEEF;
+}
