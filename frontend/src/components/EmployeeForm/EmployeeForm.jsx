@@ -1,3 +1,4 @@
+
 import React, { useEffect, useState } from "react";
 
 import {
@@ -25,10 +26,11 @@ const initialFormData = {
     designation: "",
     joiningDate: "",
     status: "ACTIVE",
-    workMode: "ONSITE"
+    workMode: "ON_SITE"
 };
 
 function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
+
     const [departments, setDepartments] = useState([]);
     const [loadingDepartments, setLoadingDepartments] = useState(false);
     const [departmentError, setDepartmentError] = useState("");
@@ -37,10 +39,13 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
 
     // Load departments from the existing backend endpoint.
     useEffect(() => {
+
         let isMounted = true;
 
         const fetchDepartments = async () => {
+
             try {
+
                 setLoadingDepartments(true);
                 setDepartmentError("");
 
@@ -54,13 +59,17 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                 if (isMounted) {
                     setDepartments(data);
                 }
+
             } catch (error) {
+
                 if (isMounted) {
                     setDepartmentError(
                         error.message || "Unable to load departments."
                     );
                 }
+
             } finally {
+
                 if (isMounted) {
                     setLoadingDepartments(false);
                 }
@@ -72,35 +81,52 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
         return () => {
             isMounted = false;
         };
+
     }, []);
 
     // Fill the form when editing, or reset it when adding.
     useEffect(() => {
+
         if (employee) {
+
             setFormData({
                 name: employee.name || employee.fullName || "",
                 email: employee.email || "",
                 phone: employee.phone || employee.contactNumber || "",
+
                 departmentId: String(
                     employee.departmentId ??
                     employee.department?.departmentId ??
                     ""
                 ),
+
                 designation: employee.designation || "",
+
                 joiningDate: employee.joiningDate
                     ? String(employee.joiningDate).substring(0, 10)
                     : "",
-                status: String(employee.status || "ACTIVE").toUpperCase(),
-                workMode: String(employee.workMode || "ONSITE").toUpperCase()
+
+                status: String(
+                    employee.status || "ACTIVE"
+                ).toUpperCase(),
+
+                workMode: String(
+                    employee.workMode || "ON_SITE"
+                ).toUpperCase()
             });
+
         } else {
+
             setFormData({ ...initialFormData });
+
         }
 
         setErrors({});
+
     }, [employee]);
 
     const handleChange = (event) => {
+
         const { name, value } = event.target;
 
         setFormData((previous) => ({
@@ -115,6 +141,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
     };
 
     const validateForm = () => {
+
         const newErrors = {};
 
         if (!formData.name.trim()) {
@@ -151,15 +178,21 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             newErrors.status = "Please select employment status.";
         }
 
-        if (!formData.workMode) {
-            newErrors.workMode = "Please select work mode.";
+        if (!["ACTIVE", "ON_LEAVE"].includes(formData.status)) {
+            newErrors.status = "Please select a valid employment status.";
+        }
+
+        if (!["REMOTE", "ON_SITE", "HYBRID"].includes(formData.workMode)) {
+            newErrors.workMode = "Please select a valid work mode.";
         }
 
         setErrors(newErrors);
+
         return Object.keys(newErrors).length === 0;
     };
 
     const handleSubmit = async (event) => {
+
         event.preventDefault();
 
         if (!validateForm()) {
@@ -170,7 +203,10 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
             name: formData.name.trim(),
             email: formData.email.trim(),
             phone: formData.phone.trim(),
-            departmentId: Number(formData.departmentId),
+
+            // Department IDs are strings such as DEPT1.
+            departmentId: formData.departmentId,
+
             designation: formData.designation.trim(),
             joiningDate: formData.joiningDate,
             status: formData.status,
@@ -181,9 +217,13 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
     };
 
     return (
+
         <div className="employee-form-container">
+
             <form onSubmit={handleSubmit}>
+
                 <div className="employee-form-heading">
+
                     <div className="form-heading-icon">
                         <UserPlus size={23} />
                     </div>
@@ -199,6 +239,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                             Fill in the details to manage employee records.
                         </p>
                     </div>
+
                 </div>
 
                 <div className="form-section-title">
@@ -207,11 +248,16 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                 </div>
 
                 <div className="employee-form-grid">
+
                     {/* Full name */}
                     <div className="form-group">
-                        <label htmlFor="employee-name">Full Name *</label>
+
+                        <label htmlFor="employee-name">
+                            Full Name *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <User size={17} />
 
                             <input
@@ -223,18 +269,26 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                                 maxLength={100}
                             />
+
                         </div>
 
                         {errors.name && (
-                            <small className="form-error">{errors.name}</small>
+                            <small className="form-error">
+                                {errors.name}
+                            </small>
                         )}
+
                     </div>
 
                     {/* Email */}
                     <div className="form-group">
-                        <label htmlFor="employee-email">Email Address *</label>
+
+                        <label htmlFor="employee-email">
+                            Email Address *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Mail size={17} />
 
                             <input
@@ -246,18 +300,26 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                                 maxLength={150}
                             />
+
                         </div>
 
                         {errors.email && (
-                            <small className="form-error">{errors.email}</small>
+                            <small className="form-error">
+                                {errors.email}
+                            </small>
                         )}
+
                     </div>
 
                     {/* Phone */}
                     <div className="form-group">
-                        <label htmlFor="employee-phone">Contact Number *</label>
+
+                        <label htmlFor="employee-phone">
+                            Contact Number *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Phone size={17} />
 
                             <input
@@ -269,18 +331,26 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 value={formData.phone}
                                 onChange={handleChange}
                             />
+
                         </div>
 
                         {errors.phone && (
-                            <small className="form-error">{errors.phone}</small>
+                            <small className="form-error">
+                                {errors.phone}
+                            </small>
                         )}
+
                     </div>
 
                     {/* Department */}
                     <div className="form-group">
-                        <label htmlFor="employee-department">Department *</label>
+
+                        <label htmlFor="employee-department">
+                            Department *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Briefcase size={17} />
 
                             <select
@@ -290,6 +360,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                                 disabled={loadingDepartments}
                             >
+
                                 <option value="">
                                     {loadingDepartments
                                         ? "Loading departments..."
@@ -304,7 +375,9 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                         {department.departmentName}
                                     </option>
                                 ))}
+
                             </select>
+
                         </div>
 
                         {errors.departmentId && (
@@ -326,13 +399,18 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                     No departments found. Please add a department first.
                                 </small>
                             )}
+
                     </div>
 
                     {/* Designation */}
                     <div className="form-group">
-                        <label htmlFor="employee-designation">Designation *</label>
+
+                        <label htmlFor="employee-designation">
+                            Designation *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Briefcase size={17} />
 
                             <input
@@ -344,6 +422,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                                 maxLength={100}
                             />
+
                         </div>
 
                         {errors.designation && (
@@ -351,13 +430,18 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.designation}
                             </small>
                         )}
+
                     </div>
 
                     {/* Joining date */}
                     <div className="form-group">
-                        <label htmlFor="employee-joining-date">Joining Date *</label>
+
+                        <label htmlFor="employee-joining-date">
+                            Joining Date *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Calendar size={17} />
 
                             <input
@@ -367,6 +451,7 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 value={formData.joiningDate}
                                 onChange={handleChange}
                             />
+
                         </div>
 
                         {errors.joiningDate && (
@@ -374,13 +459,18 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.joiningDate}
                             </small>
                         )}
+
                     </div>
 
                     {/* Employment status */}
                     <div className="form-group">
-                        <label htmlFor="employee-status">Employment Status *</label>
+
+                        <label htmlFor="employee-status">
+                            Employment Status *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <Activity size={17} />
 
                             <select
@@ -390,20 +480,28 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 onChange={handleChange}
                             >
                                 <option value="ACTIVE">Active</option>
-                                <option value="INACTIVE">Inactive</option>
+                                <option value="ON_LEAVE">On Leave</option>
                             </select>
+
                         </div>
 
                         {errors.status && (
-                            <small className="form-error">{errors.status}</small>
+                            <small className="form-error">
+                                {errors.status}
+                            </small>
                         )}
+
                     </div>
 
                     {/* Work mode */}
                     <div className="form-group">
-                        <label htmlFor="employee-work-mode">Work Mode *</label>
+
+                        <label htmlFor="employee-work-mode">
+                            Work Mode *
+                        </label>
 
                         <div className="input-wrapper">
+
                             <MapPin size={17} />
 
                             <select
@@ -412,10 +510,11 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 value={formData.workMode}
                                 onChange={handleChange}
                             >
-                                <option value="ONSITE">On-site</option>
+                                <option value="ON_SITE">On-site</option>
                                 <option value="REMOTE">Remote</option>
                                 <option value="HYBRID">Hybrid</option>
                             </select>
+
                         </div>
 
                         {errors.workMode && (
@@ -423,10 +522,13 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 {errors.workMode}
                             </small>
                         )}
+
                     </div>
+
                 </div>
 
                 <div className="employee-form-actions">
+
                     <button
                         type="button"
                         className="cancel-form-btn"
@@ -454,8 +556,11 @@ function EmployeeForm({ employee, onSubmit, onCancel, saving }) {
                                 ? "Update Employee"
                                 : "Save Employee"}
                     </button>
+
                 </div>
+
             </form>
+
         </div>
     );
 }

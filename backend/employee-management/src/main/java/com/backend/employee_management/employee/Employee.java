@@ -33,6 +33,14 @@ public class Employee {
     @JoinColumn(name = "department_id", nullable = false)
     private Department department;
 
+    // Employee Status
+    @Column(nullable = false, length = 20)
+    private String status = "ACTIVE";
+
+    // Employee Work Mode
+    @Column(name = "work_mode", length = 20)
+    private String workMode;
+
     // Default Constructor
     public Employee() {
     }
@@ -93,5 +101,21 @@ public class Employee {
 
     public void setDepartment(Department department) {
         this.department = department;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getWorkMode() {
+        return workMode;
+    }
+
+    public void setWorkMode(String workMode) {
+        this.workMode = workMode;
     }
 }

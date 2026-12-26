@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/employees")
@@ -78,6 +79,34 @@ public class EmployeeController {
 
         EmployeeResponseDTO response =
                 employeeService.updateEmployee(id, dto);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // Update Employee Status
+    @PatchMapping("/{id}/status")
+    public ResponseEntity<EmployeeResponseDTO> updateEmployeeStatus(
+            @PathVariable String id,
+            @RequestBody Map<String, String> request) {
+
+        String status = request.get("status");
+
+        EmployeeResponseDTO response =
+                employeeService.updateEmployeeStatus(id, status);
+
+        return ResponseEntity.ok(response);
+    }
+
+    // Update Employee Work Mode
+    @PatchMapping("/{id}/work-mode")
+    public ResponseEntity<EmployeeResponseDTO> updateEmployeeWorkMode(
+            @PathVariable String id,
+            @RequestBody Map<String, String> request) {
+
+        String workMode = request.get("workMode");
+
+        EmployeeResponseDTO response =
+                employeeService.updateEmployeeWorkMode(id, workMode);
 
         return ResponseEntity.ok(response);
     }

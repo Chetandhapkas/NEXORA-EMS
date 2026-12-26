@@ -4,6 +4,7 @@ package com.backend.employee_management.employee;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 import java.time.LocalDate;
@@ -31,6 +32,13 @@ public class EmployeeRequestDTO {
 
     @NotNull(message = "Department ID is required")
     private String departmentId;
+
+    @NotBlank(message = "Work mode is required")
+    @Pattern(
+            regexp = "REMOTE|ON_SITE|HYBRID",
+            message = "Work mode must be REMOTE, ON_SITE, or HYBRID"
+    )
+    private String workMode;
 
     public EmployeeRequestDTO() {
     }
@@ -81,5 +89,13 @@ public class EmployeeRequestDTO {
 
     public void setDepartmentId(String departmentId) {
         this.departmentId = departmentId;
+    }
+
+    public String getWorkMode() {
+        return workMode;
+    }
+
+    public void setWorkMode(String workMode) {
+        this.workMode = workMode;
     }
 }

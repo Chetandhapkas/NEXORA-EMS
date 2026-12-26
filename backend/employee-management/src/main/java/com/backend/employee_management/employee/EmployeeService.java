@@ -40,6 +40,26 @@ public class EmployeeService {
         return "EMP" + (maxId + 1);
     }
 
+    // Validate Work Mode
+    private String validateWorkMode(String workMode) {
+
+        if (workMode == null || workMode.trim().isEmpty()) {
+            throw new IllegalArgumentException("Work mode is required");
+        }
+
+        String updatedWorkMode = workMode.trim().toUpperCase();
+
+        if (!updatedWorkMode.equals("REMOTE")
+                && !updatedWorkMode.equals("ON_SITE")
+                && !updatedWorkMode.equals("HYBRID")) {
+
+            throw new IllegalArgumentException(
+                    "Invalid work mode. Allowed values are REMOTE, ON_SITE and HYBRID");
+        }
+
+        return updatedWorkMode;
+    }
+
     // Add Employee
     public EmployeeResponseDTO addEmployee(EmployeeRequestDTO dto) {
 
@@ -68,6 +88,12 @@ public class EmployeeService {
         employee.setDesignation(dto.getDesignation().trim());
         employee.setJoiningDate(dto.getJoiningDate());
         employee.setDepartment(department);
+
+        // Default Employee Status
+        employee.setStatus("ACTIVE");
+
+        // Save Employee Work Mode
+        employee.setWorkMode(validateWorkMode(dto.getWorkMode()));
 
         Employee savedEmployee = employeeRepository.save(employee);
 
@@ -123,6 +149,51 @@ public class EmployeeService {
         employee.setDesignation(dto.getDesignation().trim());
         employee.setJoiningDate(dto.getJoiningDate());
         employee.setDepartment(department);
+
+        // Update Work Mode
+        employee.setWorkMode(validateWorkMode(dto.getWorkMode()));
+
+        // Existing status is preserved during employee update.
+
+        Employee updatedEmployee = employeeRepository.save(employee);
+
+        return convertToDTO(updatedEmployee);
+    }
+
+    // Update Employee Status
+    public EmployeeResponseDTO updateEmployeeStatus(
+            String id, String status) {
+
+        if (status == null || status.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Employee status is required");
+        }
+
+        String updatedStatus = status.trim().toUpperCase();
+
+        if (!updatedStatus.equals("ACTIVE")
+                && !updatedStatus.equals("ON_LEAVE")) {
+
+            throw new IllegalArgumentException(
+                    "Invalid status. Allowed values are ACTIVE and ON_LEAVE");
+        }
+
+        Employee employee = findEmployee(id);
+
+        employee.setStatus(updatedStatus);
+
+        Employee updatedEmployee = employeeRepository.save(employee);
+
+        return convertToDTO(updatedEmployee);
+    }
+
+    // Update Employee Work Mode
+    public EmployeeResponseDTO updateEmployeeWorkMode(
+            String id, String workMode) {
+
+        Employee employee = findEmployee(id);
+
+        employee.setWorkMode(validateWorkMode(workMode));
 
         Employee updatedEmployee = employeeRepository.save(employee);
 
@@ -211,6 +282,12 @@ public class EmployeeService {
 
         dto.setDepartmentName(
                 employee.getDepartment().getDepartmentName());
+
+        // Include Employee Status
+        dto.setStatus(employee.getStatus());
+
+        // Include Employee Work Mode
+        dto.setWorkMode(employee.getWorkMode());
 
         return dto;
     }

@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import {
     Plus,
@@ -12,17 +12,43 @@ import {
 } from "lucide-react";
 
 import {
+    ResponsiveContainer,
+    PieChart,
+    Pie,
+    Cell,
+    Tooltip
+} from "recharts";
+
+import {
     getDepartments,
     addDepartment,
     updateDepartment,
     deleteDepartment
 } from "../../services/departmentService";
 
+import { getEmployees } from "../../services/employeeService";
+
 import "./DepartmentList.css";
+
+// Dynamic color palette
+const COLORS = [
+    "#3978d5",
+    "#16a085",
+    "#8b6bd6",
+    "#e5a13c",
+    "#e16b75",
+    "#39a6b8",
+    "#718096",
+    "#d977b8",
+    "#65a30d",
+    "#0891b2"
+];
 
 function DepartmentList() {
 
     const [departments, setDepartments] = useState([]);
+    const [employees, setEmployees] = useState([]);
+
     const [departmentName, setDepartmentName] = useState("");
     const [description, setDescription] = useState("");
 
@@ -41,6 +67,7 @@ function DepartmentList() {
     const fetchDepartments = async () => {
 
         try {
+
             setLoading(true);
             setError("");
 
@@ -62,18 +89,96 @@ function DepartmentList() {
             setError(err.message || "Unable to load departments.");
 
         } finally {
+
             setLoading(false);
+
         }
     };
 
+    // Fetch employees
+    const fetchEmployees = async () => {
+
+        try {
+
+            const response = await getEmployees();
+
+            const data = Array.isArray(response)
+                ? response
+                : Array.isArray(response?.content)
+                    ? response.content
+                    : Array.isArray(response?.data)
+                        ? response.data
+                        : [];
+
+            setEmployees(data);
+
+        } catch (err) {
+
+            console.error("Employee loading error:", err);
+
+        }
+    };
+
+    // Initial loading
     useEffect(() => {
+
         fetchDepartments();
+        fetchEmployees();
+
     }, []);
 
     // Get department ID
     const getDepartmentId = (department) => {
+
         return department.departmentId ?? department.id;
+
     };
+
+    // Dynamic department distribution
+    const departmentChartData = useMemo(() => {
+
+        return departments.map((department) => {
+
+            const departmentId = String(
+                getDepartmentId(department)
+            );
+
+            const departmentName = department.departmentName;
+
+            const count = employees.filter((employee) => {
+
+                const employeeDepartmentId =
+                    employee.departmentId ??
+                    employee.department?.departmentId ??
+                    employee.department?.id;
+
+                const employeeDepartmentName =
+                    employee.departmentName ||
+                    employee.department?.departmentName ||
+                    employee.department?.name ||
+                    (typeof employee.department === "string"
+                        ? employee.department
+                        : "");
+
+                return (
+                    String(employeeDepartmentId || "") === departmentId ||
+                    employeeDepartmentName === departmentName
+                );
+
+            }).length;
+
+            return {
+                name: departmentName,
+                value: count
+            };
+
+        });
+
+    }, [departments, employees]);
+
+    const hasDepartmentChartData = departmentChartData.some(
+        (item) => item.value > 0
+    );
 
     // Open add form
     const openAddForm = () => {
@@ -86,6 +191,7 @@ function DepartmentList() {
         setSuccess("");
 
         setShowForm(true);
+
     };
 
     // Open edit form
@@ -100,6 +206,7 @@ function DepartmentList() {
         setSuccess("");
 
         setShowForm(true);
+
     };
 
     // Close form
@@ -114,6 +221,7 @@ function DepartmentList() {
         setDescription("");
 
         setError("");
+
     };
 
     // Save department
@@ -125,8 +233,10 @@ function DepartmentList() {
         const desc = description.trim();
 
         if (!name) {
+
             setError("Please enter department name.");
             return;
+
         }
 
         try {
@@ -143,11 +253,13 @@ function DepartmentList() {
             if (editingId !== null) {
 
                 await updateDepartment(editingId, departmentData);
+
                 setSuccess("Department updated successfully.");
 
             } else {
 
                 await addDepartment(departmentData);
+
                 setSuccess("Department added successfully.");
 
             }
@@ -159,6 +271,7 @@ function DepartmentList() {
             setDescription("");
 
             await fetchDepartments();
+            await fetchEmployees();
 
         } catch (err) {
 
@@ -166,7 +279,9 @@ function DepartmentList() {
             setError(err.message || "Unable to save department.");
 
         } finally {
+
             setSaving(false);
+
         }
     };
 
@@ -190,6 +305,7 @@ function DepartmentList() {
             setSuccess("Department deleted successfully.");
 
             await fetchDepartments();
+            await fetchEmployees();
 
         } catch (err) {
 
@@ -197,7 +313,9 @@ function DepartmentList() {
             setError(err.message || "Unable to delete department.");
 
         } finally {
+
             setDeletingId(null);
+
         }
     };
 
@@ -216,6 +334,7 @@ function DepartmentList() {
             <div className="department-header">
 
                 <div>
+
                     <div className="department-heading-label">
                         <Layers3 size={15} />
                         ORGANIZATION
@@ -226,6 +345,7 @@ function DepartmentList() {
                     <p>
                         Manage and organize your company departments.
                     </p>
+
                 </div>
 
                 <button
@@ -253,17 +373,134 @@ function DepartmentList() {
 
             </div>
 
+            {/* Department Distribution Chart */}
+            <div className="department-chart-card">
+
+                <div className="department-chart-heading">
+
+                    <div>
+                        <h3>Department Distribution</h3>
+                        <p>
+                            Number of employees in each department
+                        </p>
+                    </div>
+
+                </div>
+
+                {hasDepartmentChartData ? (
+
+                    <div className="department-chart-layout">
+
+                        {/* Donut Chart */}
+                        <div className="department-chart-area">
+
+                           
+<ResponsiveContainer width="100%" height={220}>
+    <PieChart>
+        <Pie
+            data={departmentChartData}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            innerRadius={48}
+            outerRadius={82}
+            paddingAngle={3}
+        >
+            {departmentChartData.map((entry, index) => (
+                <Cell
+                    key={`cell-${index}`}
+                    fill={COLORS[index % COLORS.length]}
+                />
+            ))}
+        </Pie>
+
+        <Tooltip
+            contentStyle={{
+                backgroundColor: "#1e293b",
+                border: "1px solid #334155",
+                borderRadius: "10px",
+                color: "#ffffff"
+            }}
+            itemStyle={{ color: "#ffffff" }}
+            labelStyle={{ color: "#ffffff" }}
+        />
+    </PieChart>
+</ResponsiveContainer>
+
+
+                        </div>
+
+                        {/* Dynamic Department Legend */}
+                        <div className="department-chart-legend">
+
+                            {departmentChartData.map((item, index) => (
+
+                                <div
+                                    className="department-legend-item"
+                                    key={item.name}
+                                >
+
+                                    <div className="department-legend-left">
+
+                                        <span
+                                            className="department-legend-dot"
+                                            style={{
+                                                backgroundColor:
+                                                    COLORS[index % COLORS.length]
+                                            }}
+                                        />
+
+                                        <span className="department-legend-name">
+                                            {item.name}
+                                        </span>
+
+                                    </div>
+
+                                    <span className="department-legend-count">
+                                        {item.value}
+                                    </span>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                    </div>
+
+                ) : (
+
+                    <div className="department-chart-empty">
+
+                        <Building2 size={35} />
+
+                        <strong>No employee data available</strong>
+
+                        <p>
+                            Department distribution will appear when
+                            employees are assigned to departments.
+                        </p>
+
+                    </div>
+
+                )}
+
+            </div>
+
             {/* Main Content */}
             <div className="department-content">
 
                 <div className="department-table-header">
 
                     <div>
+
                         <h2>All Departments</h2>
 
                         <p>
                             View and manage department information.
                         </p>
+
                     </div>
 
                     <div className="department-search">
@@ -278,6 +515,7 @@ function DepartmentList() {
                         />
 
                         {search && (
+
                             <button
                                 type="button"
                                 onClick={() => setSearch("")}
@@ -285,6 +523,7 @@ function DepartmentList() {
                             >
                                 <X size={15} />
                             </button>
+
                         )}
 
                     </div>
@@ -293,15 +532,19 @@ function DepartmentList() {
 
                 {/* Notifications */}
                 {error && (
+
                     <div className="department-error">
                         {error}
                     </div>
+
                 )}
 
                 {success && (
+
                     <div className="department-success">
                         {success}
                     </div>
+
                 )}
 
                 {/* Department Table */}
@@ -318,12 +561,14 @@ function DepartmentList() {
                         <table className="department-table">
 
                             <thead>
+
                                 <tr>
                                     <th>Department ID</th>
                                     <th>Department Name</th>
                                     <th>Description</th>
                                     <th>Actions</th>
                                 </tr>
+
                             </thead>
 
                             <tbody>
@@ -339,9 +584,11 @@ function DepartmentList() {
                                             <tr key={id ?? index}>
 
                                                 <td>
+
                                                     <span className="department-id">
                                                         #{id}
                                                     </span>
+
                                                 </td>
 
                                                 <td>
@@ -361,9 +608,11 @@ function DepartmentList() {
                                                 </td>
 
                                                 <td>
+
                                                     <span className="department-description">
                                                         {department.description || "No description"}
                                                     </span>
+
                                                 </td>
 
                                                 <td>
@@ -406,6 +655,7 @@ function DepartmentList() {
                                 ) : (
 
                                     <tr>
+
                                         <td colSpan="4">
 
                                             <div className="department-empty">
@@ -421,6 +671,7 @@ function DepartmentList() {
                                             </div>
 
                                         </td>
+
                                     </tr>
 
                                 )}
@@ -507,9 +758,11 @@ function DepartmentList() {
                             />
 
                             {error && (
+
                                 <p className="department-form-error">
                                     {error}
                                 </p>
+
                             )}
 
                             <div className="department-form-actions">

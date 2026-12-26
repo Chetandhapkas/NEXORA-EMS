@@ -13,6 +13,8 @@ public class EmployeeResponseDTO {
     private LocalDate joiningDate;
     private String departmentId;
     private String departmentName;
+    private String status;
+    private String workMode;
 
     public EmployeeResponseDTO() {
     }
@@ -79,5 +81,21 @@ public class EmployeeResponseDTO {
 
     public void setDepartmentName(String departmentName) {
         this.departmentName = departmentName;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getWorkMode() {
+        return workMode;
+    }
+
+    public void setWorkMode(String workMode) {
+        this.workMode = workMode;
     }
 }

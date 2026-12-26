@@ -1,17 +1,22 @@
+
 import React from "react";
+
 import {
     Users,
     Pencil,
     Trash2,
-    Phone,
-    CalendarDays,
-    Mail,
-    MapPin
+    Mail
 } from "lucide-react";
 
 import "./EmployeeTable.css";
 
-function EmployeeTable({ employees = [], onEdit, onDelete }) {
+function EmployeeTable({
+    employees = [],
+    onEdit,
+    onDelete,
+    onView
+}) {
+
     const getEmployeeId = (employee) => {
         return employee.employeeId ?? employee.id;
     };
@@ -27,11 +32,16 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
     };
 
     const getDepartment = (employee) => {
+
         if (
             typeof employee.department === "object" &&
             employee.department !== null
         ) {
-            return employee.department.departmentName || "Not Assigned";
+            return (
+                employee.department.departmentName ||
+                employee.department.name ||
+                "Not Assigned"
+            );
         }
 
         return (
@@ -41,45 +51,64 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
         );
     };
 
-    const getPhone = (employee) => {
-        return employee.phone || employee.contactNumber || "Not Available";
-    };
-
     const getStatus = (employee) => {
-        return String(employee.status || "Not Specified").toUpperCase();
-    };
 
-    const getWorkMode = (employee) => {
-        const mode = String(employee.workMode || "").toUpperCase();
+        const status = String(employee.status || "ACTIVE")
+            .trim()
+            .toUpperCase()
+            .replace(/[\s-]+/g, "_");
 
-        if (mode === "REMOTE") return "Remote";
-        if (mode === "ONSITE" || mode === "ON-SITE") return "On-site";
-        if (mode === "HYBRID") return "Hybrid";
-
-        return "Not Specified";
-    };
-
-    const formatDate = (date) => {
-        if (!date) return "Not Available";
-
-        const formattedDate = new Date(
-            `${String(date).substring(0, 10)}T00:00:00`
-        );
-
-        if (Number.isNaN(formattedDate.getTime())) {
-            return "Not Available";
+        if (status === "ACTIVE") {
+            return {
+                label: "Active",
+                className: "status-active"
+            };
         }
 
-        return formattedDate.toLocaleDateString("en-IN", {
-            day: "2-digit",
-            month: "short",
-            year: "numeric"
-        });
+        if (status === "INACTIVE") {
+            return {
+                label: "Inactive",
+                className: "status-inactive"
+            };
+        }
+
+        if (status === "ON_LEAVE") {
+            return {
+                label: "On Leave",
+                className: "status-on-leave"
+            };
+        }
+
+        return {
+            label: status.replace(/_/g, " "),
+            className: "status-unknown"
+        };
+    };
+
+    const handleRowClick = (employee) => {
+        if (onView) {
+            onView(employee);
+        }
+    };
+
+    const handleRowKeyDown = (event, employee) => {
+
+        if (event.key === "Enter" || event.key === " ") {
+
+            if (event.target !== event.currentTarget) {
+                return;
+            }
+
+            event.preventDefault();
+            handleRowClick(employee);
+        }
     };
 
     if (!employees || employees.length === 0) {
+
         return (
             <div className="employee-empty-state">
+
                 <div className="employee-empty-icon">
                     <Users size={32} />
                 </div>
@@ -90,110 +119,126 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                     No employee records are available.
                     Add an employee or change your search filters.
                 </p>
+
             </div>
         );
     }
 
     return (
+
         <div className="employee-table-wrapper">
+
             <table className="employee-table">
+
                 <thead>
                     <tr>
                         <th>Employee</th>
-                        <th>Contact</th>
                         <th>Department</th>
                         <th>Designation</th>
-                        <th>Joining Date</th>
                         <th>Status</th>
-                        <th>Work Mode</th>
-                        <th className="employee-actions-heading">Actions</th>
+                        <th className="employee-actions-heading">
+                            Actions
+                        </th>
                     </tr>
                 </thead>
 
                 <tbody>
+
                     {employees.map((employee, index) => {
+
                         const id = getEmployeeId(employee);
                         const name = getEmployeeName(employee);
                         const status = getStatus(employee);
-                        const workMode = getWorkMode(employee);
 
                         return (
-                            <tr key={id ?? index}>
+
+                            <tr
+                                key={id ?? index}
+                                className={onView ? "employee-clickable-row" : ""}
+                                onClick={() => handleRowClick(employee)}
+                                onKeyDown={(event) =>
+                                    handleRowKeyDown(event, employee)
+                                }
+                                tabIndex={onView ? 0 : undefined}
+                                role={onView ? "button" : undefined}
+                                aria-label={
+                                    onView
+                                        ? `View profile of ${name}`
+                                        : undefined
+                                }
+                            >
+
+                                {/* Employee */}
                                 <td>
+
                                     <div className="employee-name-cell">
+
                                         <div className="employee-avatar">
                                             {name.charAt(0).toUpperCase()}
                                         </div>
 
                                         <div className="employee-details">
+
                                             <strong>{name}</strong>
 
                                             <small>
-                                                <Mail size={12} />
-                                                {employee.email || "No email available"}
+                                                <Mail size={13} />
+                                                <span>
+                                                    {employee.email || "No email available"}
+                                                </span>
                                             </small>
+
                                         </div>
+
                                     </div>
+
                                 </td>
 
+                                {/* Department */}
                                 <td>
-                                    <div className="employee-contact">
-                                        <Phone size={15} />
-                                        <span>{getPhone(employee)}</span>
-                                    </div>
-                                </td>
 
-                                <td>
                                     <span className="department-badge">
                                         {getDepartment(employee)}
                                     </span>
+
                                 </td>
 
+                                {/* Designation */}
                                 <td>
+
                                     <span className="employee-designation">
                                         {employee.designation || "Not Assigned"}
                                     </span>
+
                                 </td>
 
+                                {/* Status */}
                                 <td>
-                                    <div className="employee-date">
-                                        <CalendarDays size={15} />
-                                        <span>{formatDate(employee.joiningDate)}</span>
-                                    </div>
-                                </td>
 
-                                <td>
                                     <span
-                                        className={`employee-status-badge ${
-                                            status === "ACTIVE"
-                                                ? "status-active"
-                                                : status === "INACTIVE"
-                                                    ? "status-inactive"
-                                                    : "status-unknown"
-                                        }`}
+                                        className={`employee-status-badge ${status.className}`}
                                     >
+
                                         <span className="status-indicator" />
-                                        {status === "ACTIVE"
-                                            ? "Active"
-                                            : status === "INACTIVE"
-                                                ? "Inactive"
-                                                : status}
+
+                                        {status.label}
+
                                     </span>
+
                                 </td>
 
+                                {/* Actions */}
                                 <td>
-                                    <span className="employee-workmode-badge">
-                                        <MapPin size={13} />
-                                        {workMode}
-                                    </span>
-                                </td>
 
-                                <td>
                                     <div className="employee-table-actions">
+
                                         <button
                                             type="button"
                                             className="employee-edit-btn"
-                                            onClick={() => onEdit && onEdit(employee)}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                onEdit && onEdit(employee);
+                                            }}
                                             title="Edit Employee"
                                             aria-label={`Edit ${name}`}
                                         >
@@ -204,7 +249,10 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                                         <button
                                             type="button"
                                             className="employee-delete-btn"
-                                            onClick={() => onDelete && onDelete(id)}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                onDelete && onDelete(id);
+                                            }}
                                             disabled={id == null}
                                             title="Delete Employee"
                                             aria-label={`Delete ${name}`}
@@ -212,14 +260,23 @@ function EmployeeTable({ employees = [], onEdit, onDelete }) {
                                             <Trash2 size={15} />
                                             <span>Delete</span>
                                         </button>
+
                                     </div>
+
                                 </td>
+
                             </tr>
+
                         );
+
                     })}
+
                 </tbody>
+
             </table>
+
         </div>
+
     );
 }
 

@@ -7,8 +7,8 @@
     width: 100%;
     min-height: 100vh;
     padding: 30px;
-    background: #f5f7fb;
-    color: #1e293b;
+    background: #F5F7FA;
+    color: #0B3C5D;
     font-family: "Inter", "Segoe UI", sans-serif;
     box-sizing: border-box;
 }
@@ -30,7 +30,7 @@
 }
 
 .page-eyebrow {
-    color: #526bdc;
+    color: #007ACC;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 1.7px;
@@ -40,13 +40,13 @@
 .page-heading h1 {
     font-size: 29px;
     font-weight: 750;
-    color: #172033;
+    color: #0B3C5D;
     margin: 0 0 8px;
     letter-spacing: -0.7px;
 }
 
 .page-subtitle {
-    color: #8490a3;
+    color: #456B91;
     font-size: 14px;
     margin: 0;
     line-height: 1.6;
@@ -63,8 +63,8 @@
     gap: 8px;
     border: none;
     outline: none;
-    background: linear-gradient(135deg, #5879e8, #435bd0);
-    color: #ffffff;
+    background: #007ACC;
+    color: #FFFFFF;
     padding: 12px 21px;
     border-radius: 9px;
     font-size: 13px;
@@ -75,9 +75,9 @@
 }
 
 .btn-primary:hover {
-    background: linear-gradient(135deg, #4969dc, #354dbd);
+    background: #00AEEF;
     transform: translateY(-2px);
-    box-shadow: 0 8px 18px rgba(79, 105, 218, 0.25);
+    box-shadow: 0 8px 18px rgba(0, 122, 204, 0.20);
 }
 
 .btn-primary:active {
@@ -85,7 +85,7 @@
 }
 
 .btn-primary:focus-visible {
-    outline: 3px solid rgba(79, 105, 218, 0.25);
+    outline: 3px solid rgba(0, 122, 204, 0.25);
     outline-offset: 3px;
 }
 
@@ -106,8 +106,8 @@
     gap: 17px;
     min-width: 0;
     padding: 23px;
-    background: #ffffff;
-    border: 1px solid #e9edf5;
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
     border-radius: 13px;
     box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035);
     transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -130,29 +130,29 @@
 }
 
 .stat-blue {
-    background: #eaf1ff;
-    color: #3975e8;
+    background: #EAF1FF;
+    color: #3975E8;
 }
 
 .stat-purple {
-    background: #f1ebff;
-    color: #8755df;
+    background: #F1EBFF;
+    color: #8755DF;
 }
 
 .stat-green {
-    background: #e5f8ef;
-    color: #20a66b;
+    background: #E5F8EF;
+    color: #20A66B;
 }
 
 .stat-card p {
-    color: #8993a5;
+    color: #8993A5;
     font-size: 12px;
     font-weight: 600;
     margin: 0 0 7px;
 }
 
 .stat-card h2 {
-    color: #172033;
+    color: #0B3C5D;
     font-size: 26px;
     font-weight: 750;
     margin: 0;
@@ -165,8 +165,8 @@
 .content-card {
     width: 100%;
     min-width: 0;
-    background: #ffffff;
-    border: 1px solid #e9edf5;
+    background: #FFFFFF;
+    border: 1px solid #DCEAF7;
     border-radius: 14px;
     padding: 25px;
     margin-bottom: 24px;
@@ -182,23 +182,23 @@
 }
 
 .section-heading h2 {
-    color: #202b40;
+    color: #0B3C5D;
     font-size: 19px;
     font-weight: 700;
     margin: 0 0 7px;
 }
 
 .section-heading p {
-    color: #929bad;
+    color: #929BAD;
     font-size: 13px;
     margin: 0;
     line-height: 1.5;
 }
 
 .record-count {
-    background: #eef2ff;
-    color: #5262c9;
-    border: 1px solid #e0e7ff;
+    background: #DCEEFF;
+    color: #0B5F91;
+    border: 1px solid #C5E1F8;
     padding: 8px 13px;
     border-radius: 7px;
     font-size: 12px;
@@ -211,7 +211,7 @@
 ========================================= */
 
 .form-card {
-    border-top: 3px solid #5879e8;
+    border-top: 3px solid #007ACC;
     animation: slideDown 0.3s ease;
 }
 
@@ -255,15 +255,15 @@
 }
 
 .alert-error {
-    background: #fff0f0;
-    color: #d93636;
-    border: 1px solid #ffdada;
+    background: #FFF0F0;
+    color: #D93636;
+    border: 1px solid #FFDADA;
 }
 
 .alert-success {
-    background: #edfff5;
+    background: #EDFFF5;
     color: #168653;
-    border: 1px solid #c9f2db;
+    border: 1px solid #C9F2DB;
 }
 
 /* =========================================
@@ -295,8 +295,8 @@
 
 .employees-page input:focus,
 .employees-page select:focus {
-    border-color: #7774ed;
-    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.10);
+    border-color: #007ACC;
+    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
 }
 
 /* =========================================
@@ -317,8 +317,8 @@
 }
 
 .employee-table-scroll th {
-    background: #f8f9fc;
-    color: #68758a;
+    background: #DCEEFF;
+    color: #0B3C5D;
     font-size: 11px;
     font-weight: 750;
     text-transform: uppercase;
@@ -330,9 +330,9 @@
 
 .employee-table-scroll td {
     padding: 15px 13px;
-    color: #475569;
+    color: #0B3C5D;
     font-size: 13px;
-    border-bottom: 1px solid #f0f2f6;
+    border-bottom: 1px solid #E6E8EB;
     vertical-align: middle;
 }
 
@@ -340,8 +340,12 @@
     transition: background 0.2s ease;
 }
 
+.employee-table-scroll tbody tr:nth-child(even) {
+    background: #F8FBFE;
+}
+
 .employee-table-scroll tbody tr:hover {
-    background: #f8f9ff;
+    background: #EEF7FF;
 }
 
 .employee-table-scroll td button {
@@ -351,6 +355,25 @@
 
 .employee-table-scroll td button:hover {
     transform: translateY(-1px);
+}
+
+/* =========================================
+   CLICKABLE EMPLOYEE ROW
+========================================= */
+
+.employee-table-scroll tbody tr.employee-clickable-row {
+    cursor: pointer;
+}
+
+.employee-table-scroll tbody tr.employee-clickable-row:focus-visible {
+    outline: 2px solid #007ACC;
+    outline-offset: -2px;
+}
+
+/* Keep action buttons clickable separately */
+.employee-table-scroll tbody tr button {
+    position: relative;
+    z-index: 1;
 }
 
 /* =========================================
@@ -430,82 +453,3 @@
     }
 
 }
-
-/* =========================================
-   OCEAN BLUE THEME - EMPLOYEES PAGE
-========================================= */
-
-.employees-page {
-    background: #F5F7FA;
-    color: #0B3C5D;
-}
-
-.page-heading h1 {
-    color: #0B3C5D;
-}
-
-.page-eyebrow {
-    color: #007ACC;
-}
-
-.page-subtitle {
-    color: #456B91;
-}
-
-/* Primary Buttons */
-
-.btn-primary {
-    background: #007ACC;
-    color: #FFFFFF;
-}
-
-.btn-primary:hover {
-    background: #00AEEF;
-}
-
-/* Employee Cards and Sections */
-
-.employees-page .employee-card,
-.employees-page .employee-section,
-.employees-page .table-container,
-.employees-page .form-container {
-    background: #FFFFFF;
-    border-color: #DCEAF7;
-}
-
-/* Employee Table */
-
-.employees-page table thead {
-    background: #DCEEFF;
-}
-
-.employees-page table th {
-    color: #0B3C5D;
-}
-
-.employees-page table td {
-    color: #0B3C5D;
-    border-bottom-color: #E6E8EB;
-}
-
-.employees-page table tbody tr:nth-child(even) {
-    background: #F8FBFE;
-}
-
-/* Inputs */
-
-.employees-page input,
-.employees-page select,
-.employees-page textarea {
-    border-color: #DCEAF7;
-    color: #0B3C5D;
-    background: #FFFFFF;
-}
-
-.employees-page input:focus,
-.employees-page select:focus,
-.employees-page textarea:focus {
-    border-color: #007ACC;
-    box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.12);
-}
-

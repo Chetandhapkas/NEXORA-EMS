@@ -10,13 +10,16 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 import EmployeeForm from "../../components/EmployeeForm/EmployeeForm";
 import EmployeeTable from "../../components/EmployeeTable/EmployeeTable";
+import EmployeeProfile from "../../components/EmployeeProfile/EmployeeProfile";
 import SearchBar from "../../components/SearchBar/SearchBar";
 
 import {
     getEmployees,
     createEmployee,
     updateEmployee,
-    deleteEmployee
+    deleteEmployee,
+    updateEmployeeStatus,
+    updateEmployeeWorkMode
 } from "../../services/employeeService";
 
 import "./Employees.css";
@@ -33,6 +36,10 @@ function EmployeeList() {
 
     const [showForm, setShowForm] = useState(false);
     const [selectedEmployee, setSelectedEmployee] = useState(null);
+
+    // Employee profile state
+    const [selectedProfile, setSelectedProfile] = useState(null);
+    const [statusSaving, setStatusSaving] = useState(false);
 
     const [loading, setLoading] = useState(true);
     const [saving, setSaving] = useState(false);
@@ -138,6 +145,7 @@ function EmployeeList() {
 
             setSelectedEmployee(null);
             setShowForm(true);
+            setSelectedProfile(null);
             setError("");
             setMessage("");
 
@@ -225,6 +233,7 @@ function EmployeeList() {
     // Open edit form
     const handleEdit = (employee) => {
 
+        setSelectedProfile(null);
         setSelectedEmployee(employee);
         setShowForm(true);
 
@@ -267,9 +276,142 @@ function EmployeeList() {
         }
     };
 
+    // Open employee profile
+    const handleViewProfile = (employee) => {
+
+        setSelectedProfile(employee);
+        setError("");
+        setMessage("");
+
+    };
+
+    // Close employee profile
+    const handleCloseProfile = () => {
+
+        setSelectedProfile(null);
+
+    };
+
+    // Update employee status
+    const handleStatusChange = async (employee, newStatus) => {
+
+        const employeeId = getEmployeeId(employee);
+
+        if (employeeId == null) {
+            setError("Employee ID is missing.");
+            return;
+        }
+
+        if (statusSaving) {
+            return;
+        }
+
+        try {
+
+            setStatusSaving(true);
+            setError("");
+            setMessage("");
+
+            const response = await updateEmployeeStatus(
+                employeeId,
+                newStatus
+            );
+
+            const updatedEmployee = response?.data ?? response;
+
+            const finalEmployee = {
+                ...employee,
+                ...updatedEmployee,
+                status: updatedEmployee?.status || newStatus
+            };
+
+            // Update employee in the table
+            setEmployees((previousEmployees) =>
+                previousEmployees.map((item) =>
+                    getEmployeeId(item) === employeeId
+                        ? { ...item, ...finalEmployee }
+                        : item
+                )
+            );
+
+            // Update selected profile
+            setSelectedProfile(finalEmployee);
+
+            setMessage("Employee status updated successfully!");
+
+        } catch (err) {
+
+            setError(getErrorMessage(err));
+
+        } finally {
+
+            setStatusSaving(false);
+
+        }
+    };
+
+    // Update employee work mode
+    const handleWorkModeChange = async (employee, newWorkMode) => {
+
+        const employeeId = getEmployeeId(employee);
+
+        if (employeeId == null) {
+            setError("Employee ID is missing.");
+            return;
+        }
+
+        if (statusSaving) {
+            return;
+        }
+
+        try {
+
+            setStatusSaving(true);
+            setError("");
+            setMessage("");
+
+            const response = await updateEmployeeWorkMode(
+                employeeId,
+                newWorkMode
+            );
+
+            const updatedEmployee = response?.data ?? response;
+
+            const finalEmployee = {
+                ...employee,
+                ...updatedEmployee,
+                workMode: updatedEmployee?.workMode || newWorkMode
+            };
+
+            // Update employee in the table
+            setEmployees((previousEmployees) =>
+                previousEmployees.map((item) =>
+                    getEmployeeId(item) === employeeId
+                        ? { ...item, ...finalEmployee }
+                        : item
+                )
+            );
+
+            // Update selected profile
+            setSelectedProfile(finalEmployee);
+
+            setMessage("Employee work mode updated successfully!");
+
+        } catch (err) {
+
+            setError(getErrorMessage(err));
+
+        } finally {
+
+            setStatusSaving(false);
+
+        }
+    };
+
     // Open add employee form
     const handleAddNew = () => {
 
+        setSelectedProfile(null);
         setSelectedEmployee(null);
         setShowForm(true);
 
@@ -488,12 +630,24 @@ function EmployeeList() {
                             employees={filteredEmployees}
                             onEdit={handleEdit}
                             onDelete={handleDelete}
+                            onView={handleViewProfile}
                         />
                     </div>
 
                 )}
 
             </section>
+
+            {/* Employee Profile Popup */}
+            {selectedProfile && (
+                <EmployeeProfile
+                    employee={selectedProfile}
+                    onClose={handleCloseProfile}
+                    onStatusChange={handleStatusChange}
+                    onWorkModeChange={handleWorkModeChange}
+                    saving={statusSaving}
+                />
+            )}
 
         </div>
     );
